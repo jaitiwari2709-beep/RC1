@@ -1,0 +1,3196 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="neon_noir">
+  <title>Rudra Consultancy — Digital Architecture &amp; Enterprise Technology</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1 & 2. Neon Noir adapted to Rudra Consultancy Dark Blue Navy, Metallic & Neon Blue */
+      --background: #050b1a;
+      --surface-container-low: #09142c;
+      --surface-container: rgba(13, 27, 58, 0.72);
+      --surface-container-high: rgba(20, 42, 88, 0.86);
+      --surface-solid: #0b1836;
+      --table-bg: rgba(9, 20, 44, 0.78);
+
+      --on-surface: #ffffff;
+      --on-surface-variant: #cbd5e1;
+      --on-surface-muted: #94a3b8;
+
+      --outline: #3b5998;
+      --outline-variant: rgba(56, 189, 248, 0.22);
+
+      --primary: #38bdf8;
+      --on-primary: #031126;
+      --primary-container: #0c3b6e;
+      --on-primary-container: #e0f2fe;
+      --secondary: #00e5ff;
+      --tertiary: #60a5fa;
+      --metallic: #cbd5e1;
+      --metallic-dark: #475569;
+      --royal-navy: #0f295c;
+      --royal-blue: #1d4ed8;
+      --error: #f87171;
+      --on-error: #2b0606;
+
+      --data-1: #38bdf8;
+      --data-2: #00e5ff;
+      --data-3: #60a5fa;
+      --data-4: #93c5fd;
+      --data-context: #475569;
+
+      --font-headline: 'Sora', Arial, sans-serif;
+      --font-body: Arial, 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-xl: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects & glassmorphism tokens */
+      --glow-text: 0 0 12px color-mix(in srgb, var(--primary) 55%, transparent);
+      --glow-primary: 0 0 22px color-mix(in srgb, var(--primary) 42%, transparent);
+      --glow-secondary: 0 0 20px color-mix(in srgb, var(--secondary) 38%, transparent);
+      --neon-border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      --neon-border-lit: 1px solid color-mix(in srgb, var(--primary) 62%, transparent);
+      --neon-inset: inset 0 1px 0 color-mix(in srgb, var(--on-surface) 14%, transparent), inset 0 0 18px color-mix(in srgb, var(--primary) 10%, transparent);
+      --card-shadow: 0 18px 42px color-mix(in srgb, var(--background) 78%, transparent);
+      --glow-line: drop-shadow(0 0 6px currentColor);
+      --bg-mesh: radial-gradient(circle at 16% 12%, color-mix(in srgb, var(--royal-blue) 26%, transparent), transparent 45%),
+                 radial-gradient(circle at 86% 24%, color-mix(in srgb, var(--secondary) 14%, transparent), transparent 40%),
+                 radial-gradient(circle at 50% 90%, color-mix(in srgb, var(--royal-navy) 35%, transparent), transparent 55%);
+      --scanlines: repeating-linear-gradient(to bottom, transparent 0 3px, color-mix(in srgb, var(--primary) 3%, transparent) 3px 4px);
+      --metallic-gradient: linear-gradient(135deg, var(--on-surface) 0%, var(--metallic) 48%, var(--primary) 100%);
+      --glass-backdrop: blur(16px);
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #34d399;
+      --warning: #fbbf24;
+      --focus: var(--secondary);
+
+      /* Dynamic CMS-controllable type scale */
+      --display-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.9vw, 2rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: 1rem;
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      background-image: var(--bg-mesh), var(--scanlines);
+      background-attachment: fixed;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* SVG Gradient Stop Classes (no inline hex) */
+    .stop-white { stop-color: var(--on-surface); }
+    .stop-metallic { stop-color: var(--metallic); }
+    .stop-slate { stop-color: var(--metallic-dark); }
+    .stop-navy { stop-color: var(--royal-navy); }
+    .stop-bg { stop-color: var(--background); }
+    .stop-primary { stop-color: var(--primary); }
+    .stop-secondary { stop-color: var(--secondary); }
+    .stop-royal { stop-color: var(--royal-blue); }
+
+    /* Header Banner */
+    .site-header {
+      background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
+      backdrop-filter: var(--glass-backdrop);
+      border-bottom: var(--neon-border);
+      box-shadow: 0 8px 32px color-mix(in srgb, var(--background) 75%, transparent);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: var(--space-xs);
+      text-align: left;
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+    }
+    .brand-logo-wrap {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 12px color-mix(in srgb, var(--primary) 45%, transparent));
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .brand-block:hover .brand-logo-wrap {
+      transform: scale(1.04) rotate(-2deg);
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      display: block;
+      line-height: 1.15;
+    }
+    .brand-subtitle {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+
+    /* Navigation Bar */
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-btn:hover {
+      color: var(--on-surface);
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
+      border-color: var(--outline-variant);
+    }
+    .nav-btn.is-active {
+      color: var(--secondary);
+      background: color-mix(in srgb, var(--primary) 16%, transparent);
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+      text-shadow: var(--glow-text);
+    }
+    .nav-admin-badge {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: var(--rounded-full);
+      background: var(--warning);
+      margin-left: var(--space-xs);
+    }
+    .nav-admin-badge.is-unlocked {
+      background: var(--positive);
+      box-shadow: 0 0 8px var(--positive);
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      min-height: 44px;
+      min-width: 44px;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container);
+      border: var(--neon-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    /* Glassmorphic UI Cards & Panels */
+    .glass-panel {
+      background: var(--surface-container);
+      backdrop-filter: var(--glass-backdrop);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset), var(--card-shadow);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      transition: transform var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .glass-panel.is-interactive:hover {
+      border-color: var(--primary);
+      box-shadow: var(--neon-inset), var(--glow-primary);
+    }
+    .glass-panel.is-cyan {
+      border-color: color-mix(in srgb, var(--secondary) 35%, transparent);
+    }
+
+    /* Typography Helpers */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .body-copy {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+      line-height: 1.65;
+    }
+    .neon-highlight {
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--royal-blue) 100%);
+      border: 1px solid var(--secondary);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: var(--glow-primary);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  filter var(--dur-short) var(--ease-out);
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: var(--glow-secondary);
+      filter: brightness(1.08);
+    }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-neon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--neon-border-lit);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .btn-neon:hover:not(:disabled) {
+      border-color: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--glow-primary);
+      background: color-mix(in srgb, var(--primary) 16%, var(--surface-container-low));
+    }
+    .btn-neon.is-active {
+      background: color-mix(in srgb, var(--primary) 22%, var(--surface-container-low));
+      border-color: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--glow-primary);
+    }
+    .btn-danger {
+      border-color: color-mix(in srgb, var(--error) 55%, transparent);
+      color: var(--error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      border-color: var(--error);
+      background: color-mix(in srgb, var(--error) 16%, var(--surface-container-low));
+      box-shadow: 0 0 14px color-mix(in srgb, var(--error) 35%, transparent);
+    }
+
+    /* Page View Management */
+    .page-section {
+      display: none;
+      animation: pageReveal var(--dur-long) var(--ease-out);
+    }
+    .page-section.is-active {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    @keyframes pageReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Page 1: Hero & 3D Canvas */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-canvas-card {
+      position: relative;
+      padding: var(--space-md);
+      overflow: hidden;
+    }
+    .three-stage {
+      width: 100%;
+      min-height: 390px;
+      height: 390px;
+      border-radius: var(--rounded-lg);
+      background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--royal-blue) 28%, var(--background)) 0%, var(--background) 85%);
+      border: 1px solid var(--outline-variant);
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+    }
+    .three-stage:active { cursor: grabbing; }
+    .three-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .hud-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .metric-chip {
+      background: var(--surface-container-low);
+      border: var(--neon-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .metric-chip-val {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+      display: block;
+    }
+    .metric-chip-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Leadership Spotlight */
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .md-crest {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+      background: linear-gradient(160deg, var(--royal-navy) 0%, var(--surface-container-low) 100%);
+      border: var(--neon-border-lit);
+      border-radius: var(--rounded-xl);
+      text-align: center;
+      box-shadow: var(--glow-primary);
+    }
+    .md-monogram {
+      width: 96px;
+      height: 96px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 800;
+      background: radial-gradient(circle, var(--royal-blue) 0%, var(--background) 100%);
+      color: var(--on-surface);
+      box-shadow: var(--glow-secondary);
+      margin-bottom: var(--space-md);
+    }
+    .md-quote {
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-md);
+      font-style: italic;
+      color: var(--on-surface);
+      margin: var(--space-md) 0;
+    }
+
+    /* Card Grids & 3D Tilt */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      position: relative;
+    }
+    .floating-3d-icon {
+      width: 68px;
+      height: 68px;
+      margin-bottom: var(--space-md);
+      filter: drop-shadow(0 8px 16px color-mix(in srgb, var(--primary) 45%, transparent));
+      animation: float3d 4.2s var(--ease-in-out) infinite;
+    }
+    @keyframes float3d {
+      0%, 100% { transform: translateY(0) rotateY(0deg); }
+      50% { transform: translateY(-6px) rotateY(8deg); }
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+    .feature-dot {
+      color: var(--secondary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .filter-chip:hover {
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+    .filter-chip.is-active {
+      background: color-mix(in srgb, var(--primary) 20%, var(--surface-container-low));
+      border-color: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--glow-primary);
+    }
+
+    /* Tables (CMS customizable --table-bg) */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded-lg);
+      border: var(--neon-border);
+      background: var(--table-bg);
+    }
+    .rudra-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .rudra-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      padding: var(--space-md);
+      border-bottom: var(--neon-border);
+      background: color-mix(in srgb, var(--surface-container-high) 70%, transparent);
+    }
+    .rudra-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      vertical-align: top;
+    }
+    .rudra-table tr:last-child td { border-bottom: none; }
+    .rudra-table tbody tr:hover td {
+      background: color-mix(in srgb, var(--primary) 8%, transparent);
+      color: var(--on-surface);
+    }
+
+    /* Portfolio Preview Visuals & Modal */
+    .portfolio-thumb {
+      width: 100%;
+      height: 170px;
+      border-radius: var(--rounded-lg);
+      background: linear-gradient(145deg, var(--surface-container-low) 0%, var(--royal-navy) 100%);
+      border: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    .badge-neon {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .badge-positive {
+      border-color: color-mix(in srgb, var(--positive) 45%, transparent);
+      background: color-mix(in srgb, var(--positive) 12%, transparent);
+      color: var(--positive);
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: color-mix(in srgb, var(--background) 82%, transparent);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+      z-index: 100;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface-solid);
+      border: var(--neon-border-lit);
+      box-shadow: var(--glow-primary), var(--card-shadow);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-xl);
+    }
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Contact Us Layout & Forms */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .form-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+    .field-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: var(--glow-primary);
+    }
+    .field-input.is-error, .field-textarea.is-error {
+      border-color: var(--error);
+    }
+    .field-error {
+      font-size: 0.8rem;
+      color: var(--error);
+      min-height: 1.1em;
+    }
+    .contact-info-list {
+      display: grid;
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+    }
+    .dispatch-receipt {
+      border: 1px solid var(--positive);
+      background: color-mix(in srgb, var(--positive) 10%, var(--surface-container-low));
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Admin Portal & CMS Studio */
+    .auth-gate-wrap {
+      max-width: 480px;
+      margin: var(--space-xl) auto;
+      width: 100%;
+    }
+    .cms-studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .cms-control-group {
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .color-control-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .color-picker-input {
+      width: 56px;
+      height: 44px;
+      padding: 2px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container);
+      cursor: pointer;
+    }
+    .swatch-row {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .swatch-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      cursor: pointer;
+    }
+    .preview-frame {
+      border: var(--neon-border-lit);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      background-color: var(--background);
+      box-shadow: var(--glow-primary);
+    }
+    .cms-media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .media-stage {
+      width: 100%;
+      min-height: 190px;
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .media-stage img, .media-stage video {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .status-banner.is-success {
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .status-banner.is-error {
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--neon-border);
+      background: color-mix(in srgb, var(--surface-container-low) 90%, transparent);
+      margin-top: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-xl);
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      align-items: flex-start;
+    }
+    .footer-link-btn {
+      background: transparent;
+      border: none;
+      padding: var(--space-xs) 0;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+    .footer-link-btn:hover { color: var(--primary); }
+
+    /* Container queries for modular card responsiveness */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 340px) {
+      .service-meta-row { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid, .contact-grid, .cms-studio-grid, .leadership-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .mobile-menu-toggle { display: inline-flex; }
+      .main-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: var(--space-sm);
+      }
+      .main-nav.is-open { display: flex; }
+      .three-stage { height: 290px; min-height: 290px; }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Official Header Banner -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand-block" onclick="navigateTo('home')" aria-label="Rudra Consultancy Home">
+        <span class="brand-logo-wrap">
+          <!-- Official Rudra Consultancy Trishul-R Emblem SVG -->
+          <svg viewBox="0 0 120 120" width="58" height="58" aria-hidden="true">
+            <defs>
+              <linearGradient id="rcCrestBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" class="stop-royal"/>
+                <stop offset="55%" class="stop-navy"/>
+                <stop offset="100%" class="stop-bg"/>
+              </linearGradient>
+              <linearGradient id="rcSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" class="stop-white"/>
+                <stop offset="55%" class="stop-metallic"/>
+                <stop offset="100%" class="stop-slate"/>
+              </linearGradient>
+              <linearGradient id="rcTrishul" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" class="stop-primary"/>
+                <stop offset="55%" class="stop-secondary"/>
+                <stop offset="100%" class="stop-white"/>
+              </linearGradient>
+            </defs>
+            <!-- Shield / Emblem Ring -->
+            <polygon points="60,5 108,32 108,88 60,115 12,88 12,32" fill="url(#rcCrestBg)" stroke="var(--primary)" stroke-width="2.5"/>
+            <polygon points="60,12 101,36 101,84 60,108 19,84 19,36" fill="none" stroke="var(--secondary)" stroke-width="0.9" opacity="0.55"/>
+            <!-- Bold Geometric Letter R -->
+            <path d="M35 88 L35 30 L64 30 C77 30 85 38 85 49 C85 59 78 66 67 68 L85 88 L69 88 L54 69 L48 69 L48 88 Z M48 41 L48 58 L63 58 C69 58 72 54 72 49.5 C72 44.5 69 41 63 41 Z"
+                  fill="url(#rcSilver)" stroke="var(--navy)" stroke-width="1.2"/>
+            <!-- Diagonally Intersecting Three-Pronged Trishul (Trident) -->
+            <g stroke-linecap="round" stroke-linejoin="round">
+              <!-- Main diagonal shaft piercing through R -->
+              <line x1="22" y1="98" x2="86" y2="34" stroke="url(#rcTrishul)" stroke-width="4.2"/>
+              <!-- Damaru / Cross-guard curve near trident head -->
+              <path d="M68 38 C74 44 76 46 82 52" fill="none" stroke="var(--on-surface)" stroke-width="2.6"/>
+              <!-- Central sharp prong -->
+              <polygon points="99,21 82,31 89,38" fill="url(#rcTrishul)"/>
+              <!-- Left curved prong -->
+              <path d="M74 46 C65 36 69 24 81 18 C77 27 77 35 82 41 Z" fill="url(#rcTrishul)"/>
+              <!-- Right curved prong -->
+              <path d="M74 46 C84 55 96 51 102 39 C93 43 85 43 79 38 Z" fill="url(#rcTrishul)"/>
+              <!-- Shaft tail finial -->
+              <circle cx="22" cy="98" r="3.5" fill="var(--secondary)"/>
+            </g>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">Rudra Consultancy</span>
+          <span class="brand-subtitle">Trishul Precision • Digital Architecture</span>
+        </span>
+      </button>
+
+      <button type="button" class="mobile-menu-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation menu" aria-expanded="false" id="mobile-nav-btn">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary 5-page navigation">
+        <button type="button" class="nav-btn is-active" data-page="home" onclick="navigateTo('home')">
+          <i data-lucide="home" width="16" height="16"></i> Home
+        </button>
+        <button type="button" class="nav-btn" data-page="services" onclick="navigateTo('services')">
+          <i data-lucide="layers" width="16" height="16"></i> Services
+        </button>
+        <button type="button" class="nav-btn" data-page="portfolio" onclick="navigateTo('portfolio')">
+          <i data-lucide="briefcase" width="16" height="16"></i> Portfolio
+        </button>
+        <button type="button" class="nav-btn" data-page="contact" onclick="navigateTo('contact')">
+          <i data-lucide="mail" width="16" height="16"></i> Contact Us
+        </button>
+        <button type="button" class="nav-btn" data-page="admin" onclick="navigateTo('admin')">
+          <i data-lucide="shield-check" width="16" height="16"></i> Admin Portal
+          <span class="nav-admin-badge" id="nav-admin-dot" title="Admin lock status"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid" id="app-main">
+
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" class="page-section is-active" aria-labelledby="home-hero-title">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker" id="cms-home-kicker">MUMBAI • ENTERPRISE DIGITAL CONSULTANCY</p>
+          <h1 class="display-title" id="home-hero-title">Engineering Resilient Digital Platforms for Modern Enterprises</h1>
+          <p class="body-copy" id="cms-home-intro">
+            Rudra Consultancy architects high-performance websites, procurement-grade portals, bespoke e-commerce stores, and scalable mobile applications. Guided by strategic clarity and precision engineering, we transform complex business workflows into enduring digital assets.
+          </p>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" onclick="navigateTo('services')">
+              <i data-lucide="compass" width="17" height="17"></i> Explore 8 Core Services
+            </button>
+            <button type="button" class="btn-neon" onclick="navigateTo('contact')">
+              <i data-lucide="send" width="17" height="17"></i> Request Consultation
+            </button>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-chip">
+              <span class="metric-chip-val">08</span>
+              <span class="metric-chip-label">Specialist Practice Areas</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-chip-val">360°</span>
+              <span class="metric-chip-label">Web, App &amp; Commerce Delivery</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-chip-val">24/7</span>
+              <span class="metric-chip-label">Enterprise Architecture Support</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Three.js Hero Showcase -->
+        <div class="glass-panel is-cyan hero-canvas-card">
+          <div class="three-stage" id="hero-3d-stage" aria-label="Interactive 3D Trishul-R Corporate Network Visual"></div>
+          <div class="three-hud">
+            <span class="hud-readout" id="three-telemetry">3D CORE: ACTIVE • DRAG TO ORBIT</span>
+            <div class="btn-row">
+              <button type="button" class="btn-neon" id="btn-3d-spin" onclick="toggle3DSpin()">Pause Orbit</button>
+              <button type="button" class="btn-neon" id="btn-3d-wire" onclick="toggle3DWireframe()">Wireframe</button>
+              <button type="button" class="btn-neon" onclick="reset3DCamera()">Reset View</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Company Overview Pillars -->
+      <div class="glass-panel">
+        <p class="kicker">CORPORATE OVERVIEW</p>
+        <h2 class="section-title" id="cms-home-overview-title">Precision Consultancy Built on Trust &amp; Technical Depth</h2>
+        <p class="body-copy" id="cms-home-overview-body">
+          Operating from Mulund West, Mumbai, Rudra Consultancy partners with growing enterprises, institutional buyers, and retail brands across India and international markets. From foundational corporate websites to procurement-based tender systems and custom-built commerce platforms, every engagement is delivered with rigorous engineering standards.
+        </p>
+
+        <div class="card-grid">
+          <div class="glass-panel is-interactive tilt-card">
+            <h3 class="subhead neon-highlight">Strategic Architecture</h3>
+            <p class="body-copy">Clean, modular web systems designed for institutional credibility, rapid loading, and multi-device reliability.</p>
+          </div>
+          <div class="glass-panel is-interactive tilt-card">
+            <h3 class="subhead neon-highlight">Procurement &amp; B2B Workflows</h3>
+            <p class="body-copy">Structured vendor onboarding, tender documentation hubs, and secure role-based approval pipelines.</p>
+          </div>
+          <div class="glass-panel is-interactive tilt-card">
+            <h3 class="subhead neon-highlight">Commerce &amp; Mobility</h3>
+            <p class="body-copy">Customised online storefronts and responsive mobile applications engineered for conversion and retention.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leadership Highlight -->
+      <div class="glass-panel is-cyan">
+        <div class="leadership-grid">
+          <div class="md-crest">
+            <div class="md-monogram" aria-hidden="true">SJT</div>
+            <span class="badge-neon badge-positive">Managing Director</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm); margin-bottom: var(--space-xs);">Mrs. Savita J. Tiwari</h3>
+            <span class="hud-readout">Rudra Consultancy</span>
+          </div>
+          <div>
+            <p class="kicker">EXECUTIVE LEADERSHIP</p>
+            <h2 class="section-title">Stewardship &amp; Client Commitment</h2>
+            <blockquote class="md-quote" id="cms-home-md-quote">
+              “Technology only creates lasting enterprise value when it is anchored in reliability, transparent governance, and measurable outcomes for the client. At Rudra Consultancy, every digital platform we build carries our personal commitment to excellence.”
+            </blockquote>
+            <p class="body-copy">
+              Under the leadership of Managing Director <strong>Mrs. Savita J. Tiwari</strong>, Rudra Consultancy delivers tailored digital transformation programmes backed by direct executive accountability.
+            </p>
+            <div class="btn-row">
+              <span class="badge-neon">Email: savitatiwari@rudraconsultancy.net</span>
+              <span class="badge-neon">Tel: +91 9699733888</span>
+              <span class="badge-neon">Web: www.rudraconsultancy.net</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic CMS Media Container for Home -->
+      <div id="cms-media-home" class="cms-media-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- ==================== PAGE 2: SERVICES ==================== -->
+    <section id="page-services" class="page-section" aria-labelledby="services-page-title">
+      <div class="glass-panel">
+        <p class="kicker">DIGITAL CAPABILITIES • 8 CORE PRACTICES</p>
+        <h1 class="display-title" id="services-page-title">Enterprise Services &amp; Solutions</h1>
+        <p class="body-copy" id="cms-services-intro">
+          Explore our eight core engineering practices. Select a domain filter to focus on specific deliverables, inspect 3D-styled technical specifications, or request a tailored proposal routed directly to our Managing Director.
+        </p>
+        <div class="filter-bar" role="group" aria-label="Filter services by practice area">
+          <button type="button" class="filter-chip is-active" onclick="filterServices('all', this)">All 8 Services</button>
+          <button type="button" class="filter-chip" onclick="filterServices('web', this)">Web &amp; Business</button>
+          <button type="button" class="filter-chip" onclick="filterServices('procurement', this)">Procurement Systems</button>
+          <button type="button" class="filter-chip" onclick="filterServices('commerce', this)">Online &amp; Customised Stores</button>
+          <button type="button" class="filter-chip" onclick="filterServices('apps', this)">Apps &amp; Redesign</button>
+        </div>
+      </div>
+
+      <div class="card-grid" id="services-grid"></div>
+
+      <!-- Service Comparison Matrix Table (CMS table-bg target) -->
+      <div class="glass-panel">
+        <p class="kicker">DELIVERY ARCHITECTURE MATRIX</p>
+        <h2 class="section-title">Practice Scope &amp; Engagement Benchmarks</h2>
+        <div class="table-wrap">
+          <table class="rudra-table">
+            <thead>
+              <tr>
+                <th>Service Practice</th>
+                <th>Primary Use Case</th>
+                <th>Core Architecture</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="services-matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Dynamic CMS Media Container for Services -->
+      <div id="cms-media-services" class="cms-media-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- ==================== PAGE 3: PORTFOLIO ==================== -->
+    <section id="page-portfolio" class="page-section" aria-labelledby="portfolio-page-title">
+      <div class="glass-panel">
+        <p class="kicker">DIGITAL DELIVERABLES &amp; CASE STUDIES</p>
+        <h1 class="display-title" id="portfolio-page-title">Representative Portfolio Showcase</h1>
+        <p class="body-copy" id="cms-portfolio-intro">
+          Review architectural blueprints and solution deliverables across corporate websites, procurement portals, bespoke e-commerce platforms, and mobile applications. Select any card to open the full technical brief.
+        </p>
+        <div class="filter-bar" role="group" aria-label="Filter portfolio deliverables">
+          <button type="button" class="filter-chip is-active" onclick="filterPortfolio('all', this)">All Deliverables</button>
+          <button type="button" class="filter-chip" onclick="filterPortfolio('Corporate', this)">Corporate &amp; Business</button>
+          <button type="button" class="filter-chip" onclick="filterPortfolio('Procurement', this)">Procurement</button>
+          <button type="button" class="filter-chip" onclick="filterPortfolio('E-Commerce', this)">E-Commerce</button>
+          <button type="button" class="filter-chip" onclick="filterPortfolio('Mobile', this)">Mobile &amp; Apps</button>
+        </div>
+      </div>
+
+      <div class="card-grid" id="portfolio-grid"></div>
+
+      <!-- Dynamic CMS Media Container for Portfolio -->
+      <div id="cms-media-portfolio" class="cms-media-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- ==================== PAGE 4: CONTACT US ==================== -->
+    <section id="page-contact" class="page-section" aria-labelledby="contact-page-title">
+      <div class="glass-panel">
+        <p class="kicker">DIRECT EXECUTIVE DESK • MUMBAI</p>
+        <h1 class="display-title" id="contact-page-title">Contact Rudra Consultancy</h1>
+        <p class="body-copy" id="cms-contact-intro">
+          Discuss your website development, procurement portal, e-commerce, or mobile application requirements. All enquiries submitted below are validated and routed directly to Managing Director Mrs. Savita J. Tiwari.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Corporate Directory & Vector Office Map -->
+        <div class="glass-panel is-cyan">
+          <h2 class="section-title">Corporate Directory</h2>
+          <div class="contact-info-list">
+            <div class="contact-item">
+              <i data-lucide="user-check" width="20" height="20" style="color: var(--secondary); flex-shrink: 0;"></i>
+              <div>
+                <span class="field-label">Managing Director</span>
+                <div><strong>Mrs. Savita J. Tiwari</strong></div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <i data-lucide="mail" width="20" height="20" style="color: var(--primary); flex-shrink: 0;"></i>
+              <div style="flex: 1;">
+                <span class="field-label">Official Email</span>
+                <div><strong id="copy-email-text">savitatiwari@rudraconsultancy.net</strong></div>
+              </div>
+              <button type="button" class="btn-neon" onclick="copyTextValue('savitatiwari@rudraconsultancy.net', this)">Copy</button>
+            </div>
+
+            <div class="contact-item">
+              <i data-lucide="phone" width="20" height="20" style="color: var(--primary); flex-shrink: 0;"></i>
+              <div style="flex: 1;">
+                <span class="field-label">Direct Phone</span>
+                <div><strong id="copy-phone-text">+91 9699733888</strong></div>
+              </div>
+              <button type="button" class="btn-neon" onclick="copyTextValue('+91 9699733888', this)">Copy</button>
+            </div>
+
+            <div class="contact-item">
+              <i data-lucide="globe" width="20" height="20" style="color: var(--primary); flex-shrink: 0;"></i>
+              <div>
+                <span class="field-label">Corporate Website</span>
+                <div><strong>www.rudraconsultancy.net</strong></div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <i data-lucide="map-pin" width="20" height="20" style="color: var(--secondary); flex-shrink: 0;"></i>
+              <div>
+                <span class="field-label">Head Office Address</span>
+                <div><strong>S/B 31, Mandakini Society, Opposite Model Town, Mulund West, Mumbai-400080</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Vector Office Schematic (No raster map tiles) -->
+          <div class="portfolio-thumb" style="height: 200px; margin-bottom: 0;">
+            <svg viewBox="0 0 420 180" width="100%" height="180" aria-label="Vector schematic of Mulund West Mumbai office location">
+              <rect x="0" y="0" width="420" height="180" fill="var(--background)"/>
+              <path d="M0 55 L420 55 M0 125 L420 125 M110 0 L110 180 M265 0 L265 180" stroke="var(--outline-variant)" stroke-width="1"/>
+              <path d="M25 145 Q130 95 220 92 T395 48" fill="none" stroke="var(--outline)" stroke-width="4" stroke-dasharray="6 4"/>
+              <rect x="148" y="102" width="76" height="32" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1"/>
+              <text x="186" y="122" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10" font-family="monospace">Model Town</text>
+              <circle cx="242" cy="82" r="22" fill="var(--primary)" opacity="0.18"/>
+              <circle cx="242" cy="82" r="8" fill="var(--secondary)"/>
+              <rect x="258" y="64" width="146" height="44" rx="6" fill="var(--royal-navy)" stroke="var(--secondary)" stroke-width="1.4"/>
+              <text x="268" y="82" fill="var(--on-surface)" font-size="10.5" font-weight="bold">S/B 31, Mandakini Society</text>
+              <text x="268" y="98" fill="var(--primary)" font-size="9.5" font-family="monospace">Mulund West, Mumbai-400080</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Interactive Contact Submission Form -->
+        <div class="glass-panel">
+          <h2 class="section-title">Send an Enquiry</h2>
+          <p class="body-copy">Messages are prepared for dispatch to <strong>savitatiwari@rudraconsultancy.net</strong> with instant reference tracking.</p>
+
+          <form id="contact-form" class="form-grid" onsubmit="handleContactSubmit(event)" novalidate>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label class="field-label" for="contact-name">Full Name *</label>
+                <input class="field-input" id="contact-name" type="text" placeholder="e.g. Rajesh Kulkarni" required>
+                <span class="field-error" id="err-contact-name"></span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="contact-org">Organisation</label>
+                <input class="field-input" id="contact-org" type="text" placeholder="e.g. Meridian Enterprises">
+                <span class="field-error"></span>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label class="field-label" for="contact-email">Email Address *</label>
+                <input class="field-input" id="contact-email" type="email" placeholder="name@company.co.uk" required>
+                <span class="field-error" id="err-contact-email"></span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="contact-phone">Phone Number *</label>
+                <input class="field-input" id="contact-phone" type="tel" placeholder="+91 98XXXXXXXX" required>
+                <span class="field-error" id="err-contact-phone"></span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="contact-service">Required Service *</label>
+              <select class="field-select" id="contact-service">
+                <option value="Website Development">Website Development</option>
+                <option value="Business Website">Business Website</option>
+                <option value="Procurement-Based Website">Procurement-Based Website</option>
+                <option value="App Development">App Development</option>
+                <option value="Online Store">Online Store</option>
+                <option value="Mobile App">Mobile App</option>
+                <option value="Customised Store">Customised Store</option>
+                <option value="Website Redesign">Website Redesign</option>
+                <option value="General Corporate Consultation">General Corporate Consultation</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="contact-message">Project Scope &amp; Message *</label>
+              <textarea class="field-textarea" id="contact-message" placeholder="Outline your timeline, platform goals, or tender requirements..." required></textarea>
+              <span class="field-error" id="err-contact-message"></span>
+            </div>
+
+            <div id="contact-status-area"></div>
+
+            <div class="btn-row">
+              <button type="submit" class="btn-primary" id="contact-submit-btn">
+                <i data-lucide="send" width="17" height="17"></i> Dispatch to savitatiwari@rudraconsultancy.net
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Dynamic CMS Media Container for Contact -->
+      <div id="cms-media-contact" class="cms-media-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- ==================== PAGE 5: ADMIN PORTAL (ACCESS CONTROL & CMS) ==================== -->
+    <section id="page-admin" class="page-section" aria-labelledby="admin-page-title">
+      <!-- Authentication Gate -->
+      <div id="admin-auth-gate" class="auth-gate-wrap">
+        <div class="glass-panel is-cyan">
+          <p class="kicker">RESTRICTED ACCESS • RUDRA CONSULTANCY</p>
+          <h1 class="section-title" id="admin-page-title">Admin Portal Authentication</h1>
+          <p class="body-copy">
+            Enter your authorised Administrator ID and Password to unlock the live Content Management System (CMS) and visual customiser.
+          </p>
+
+          <form id="admin-login-form" class="form-grid" onsubmit="handleAdminLogin(event)" novalidate>
+            <div class="field-group">
+              <label class="field-label" for="admin-id-input">Admin ID</label>
+              <input class="field-input" id="admin-id-input" type="text" autocomplete="off" placeholder="Enter Admin ID" required>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="admin-pwd-input">Password</label>
+              <div style="display: flex; gap: var(--space-sm);">
+                <input class="field-input" id="admin-pwd-input" type="password" autocomplete="off" placeholder="Enter Password" required>
+                <button type="button" class="btn-neon" onclick="toggleAdminPasswordVis(this)" aria-label="Toggle password visibility">Show</button>
+              </div>
+            </div>
+            <div id="admin-auth-msg"></div>
+            <button type="submit" class="btn-primary">
+              <i data-lucide="lock-open" width="17" height="17"></i> Authenticate &amp; Open CMS
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Post-Login CMS Control Panel -->
+      <div id="admin-cms-panel" style="display: none;">
+        <div class="glass-panel">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-md);">
+            <div>
+              <p class="kicker">AUTHENTICATED SESSION • ADMIN #1234</p>
+              <h2 class="section-title" style="margin-bottom: 0;">Rudra Consultancy Live CMS Studio</h2>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-primary" onclick="saveCmsStateExplicit()">
+                <i data-lucide="save" width="16" height="16"></i> Save &amp; Persist
+              </button>
+              <button type="button" class="btn-neon" onclick="exportCmsConfig()">
+                <i data-lucide="download" width="16" height="16"></i> Export Config
+              </button>
+              <button type="button" class="btn-neon btn-danger" onclick="resetCmsToDefaults(this)">
+                Reset Defaults
+              </button>
+              <button type="button" class="btn-neon" onclick="lockAdminPortal()">
+                <i data-lucide="lock" width="16" height="16"></i> Lock Portal
+              </button>
+            </div>
+          </div>
+          <div id="cms-save-status" style="margin-top: var(--space-md);"></div>
+        </div>
+
+        <div class="cms-studio-grid">
+          <!-- Left Controls Column -->
+          <div style="display: grid; gap: var(--space-lg);">
+            <!-- 1. Select Page & Live Text Editor -->
+            <div class="glass-panel">
+              <h3 class="subhead neon-highlight">1. Page Selection &amp; Live Text Editor</h3>
+              <div class="field-group" style="margin-bottom: var(--space-md);">
+                <label class="field-label" for="cms-page-select">Target Website Page</label>
+                <select class="field-select" id="cms-page-select" onchange="selectCmsPage(this.value)">
+                  <option value="home">Page 1 — Home</option>
+                  <option value="services">Page 2 — Services</option>
+                  <option value="portfolio">Page 3 — Portfolio</option>
+                  <option value="contact">Page 4 — Contact Us</option>
+                </select>
+              </div>
+              <div id="cms-text-fields" class="form-grid"></div>
+            </div>
+
+            <!-- 2. Typography, Font Colour, Page & Table Background Customiser -->
+            <div class="glass-panel">
+              <h3 class="subhead neon-highlight">2. Typography &amp; Theme Colour Controls</h3>
+              <div class="form-grid">
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label class="field-label" for="cms-body-size-slider">Body Font Size (px)</label>
+                    <input type="range" id="cms-body-size-slider" min="14" max="22" step="1" value="16" oninput="syncBodySizeSlider(this.value)">
+                    <input type="number" class="field-input" id="cms-body-size-num" min="14" max="22" value="16" oninput="syncBodySizeNumber(this.value)">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="cms-head-size-slider">Display Heading Size (px)</label>
+                    <input type="range" id="cms-head-size-slider" min="28" max="64" step="1" value="46" oninput="syncHeadSizeSlider(this.value)">
+                    <input type="number" class="field-input" id="cms-head-size-num" min="28" max="64" value="46" oninput="syncHeadSizeNumber(this.value)">
+                  </div>
+                </div>
+
+                <div class="color-control-row">
+                  <div class="field-group">
+                    <label class="field-label" for="cms-font-color">Font Colour</label>
+                    <input type="color" class="color-picker-input" id="cms-font-color" value="#ffffff" oninput="updateThemeToken('fontColor', this.value)">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="cms-accent-color">Neon Accent Colour</label>
+                    <input type="color" class="color-picker-input" id="cms-accent-color" value="#38bdf8" oninput="updateThemeToken('accentColor', this.value)">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="cms-page-bg">Page Background</label>
+                    <input type="color" class="color-picker-input" id="cms-page-bg" value="#050b1a" oninput="updateThemeToken('pageBg', this.value)">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="cms-table-bg">Table &amp; Card BG</label>
+                    <input type="color" class="color-picker-input" id="cms-table-bg" value="#09142c" oninput="updateThemeToken('tableBg', this.value)">
+                  </div>
+                </div>
+
+                <div>
+                  <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">Quick Navy &amp; Midnight Presets</span>
+                  <div class="swatch-row">
+                    <button type="button" class="btn-neon" onclick="applyThemePreset('#050b1a', '#09142c', '#ffffff', '#38bdf8')">Royal Navy (Default)</button>
+                    <button type="button" class="btn-neon" onclick="applyThemePreset('#020617', '#0f172a', '#f8fafc', '#00e5ff')">Deep Obsidian</button>
+                    <button type="button" class="btn-neon" onclick="applyThemePreset('#071330', '#102554', '#ffffff', '#60a5fa')">Cobalt Slate</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Add / Embed Images & Videos -->
+            <div class="glass-panel">
+              <h3 class="subhead neon-highlight">3. Add &amp; Embed Images or Videos</h3>
+              <div class="form-grid">
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label class="field-label" for="cms-media-type">Media Type</label>
+                    <select class="field-select" id="cms-media-type" onchange="updateMediaPresetOptions()">
+                      <option value="image">Image / Vector Visual</option>
+                      <option value="video">Video / Motion Showcase</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="cms-media-preset">Studio Visual Preset</label>
+                    <select class="field-select" id="cms-media-preset"></select>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="cms-media-title">Media Title / Caption</label>
+                  <input type="text" class="field-input" id="cms-media-title" placeholder="e.g. Enterprise Architecture Blueprint">
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label class="field-label" for="cms-media-url">Or Custom Media URL / SVG</label>
+                    <input type="text" class="field-input" id="cms-media-url" placeholder="Optional data:image/svg+xml or media URL">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="cms-media-file">Or Upload Local File (Live Preview)</label>
+                    <input type="file" class="field-input" id="cms-media-file" accept="image/*,video/*" onchange="handleLocalMediaUpload(this)">
+                  </div>
+                </div>
+
+                <div class="btn-row">
+                  <button type="button" class="btn-primary" onclick="addMediaToSelectedPage()">
+                    <i data-lucide="plus-circle" width="16" height="16"></i> Embed on Selected Page
+                  </button>
+                </div>
+
+                <div>
+                  <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">Embedded Items on Current Page</span>
+                  <div id="cms-media-manager-list" class="form-grid"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Live Preview Column -->
+          <div style="display: grid; gap: var(--space-lg);">
+            <div class="glass-panel is-cyan">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); margin-bottom: var(--space-md);">
+                <div>
+                  <p class="kicker" style="margin-bottom: 2px;">REAL-TIME SANDBOX</p>
+                  <h3 class="subhead" style="margin: 0;">Immediate Live Preview</h3>
+                </div>
+                <button type="button" class="btn-neon" onclick="jumpToEditedPage()">Open Live Page</button>
+              </div>
+              <div class="preview-frame" id="cms-live-preview-box"></div>
+            </div>
+
+            <!-- Enquiry Inbox Log -->
+            <div class="glass-panel">
+              <h3 class="subhead">Recent Contact Form Submissions</h3>
+              <div id="cms-enquiry-log" class="form-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Portfolio Deliverable Preview Modal -->
+  <div class="modal-backdrop" id="portfolio-modal" role="dialog" aria-modal="true" aria-labelledby="modal-case-title" onclick="handleModalBackdropClick(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="kicker" id="modal-case-category">CASE STUDY</p>
+          <h2 class="section-title" id="modal-case-title" style="margin-bottom: 0;">Deliverable Preview</h2>
+        </div>
+        <button type="button" class="btn-neon" onclick="closePortfolioModal()" aria-label="Close modal">Close</button>
+      </div>
+      <div id="modal-case-body"></div>
+    </div>
+  </div>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong class="brand-title" style="font-size: 1.1rem;">Rudra Consultancy</strong>
+        <p class="body-copy" style="margin-top: var(--space-xs); font-size: 0.9rem;">
+          Managing Director: Mrs. Savita J. Tiwari<br>
+          S/B 31, Mandakini Society, Opposite Model Town,<br>
+          Mulund West, Mumbai-400080
+        </p>
+      </div>
+      <div class="footer-links">
+        <span class="field-label">5-Page Navigation</span>
+        <button type="button" class="footer-link-btn" onclick="navigateTo('home')">1. Home &amp; 3D Overview</button>
+        <button type="button" class="footer-link-btn" onclick="navigateTo('services')">2. Services (8 Practices)</button>
+        <button type="button" class="footer-link-btn" onclick="navigateTo('portfolio')">3. Portfolio Showcase</button>
+        <button type="button" class="footer-link-btn" onclick="navigateTo('contact')">4. Contact Us</button>
+        <button type="button" class="footer-link-btn" onclick="navigateTo('admin')">5. Admin Portal (CMS)</button>
+      </div>
+      <div>
+        <span class="field-label">Official Channels</span>
+        <p class="body-copy" style="margin-top: var(--space-xs); font-size: 0.9rem;">
+          Email: savitatiwari@rudraconsultancy.net<br>
+          Phone: +91 9699733888<br>
+          Website: www.rudraconsultancy.net
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ==================== DATA & DEFAULT STATE ==================== */
+    const SERVICES_DATA = [
+      {
+        id: `website-development`,
+        category: `web`,
+        title: `Website Development`,
+        tagline: `Full-stack custom engineering built for speed, security, and maintainability.`,
+        description: `Bespoke web platforms crafted from the ground up using modern semantic architectures, modular APIs, and responsive grid systems tailored to your operational workflows.`,
+        features: [
+          `Custom front-end and back-end architecture`,
+          `Core Web Vitals optimisation & clean semantic markup`,
+          `Role-based CMS & secure API integrations`,
+          `WCAG AA accessibility & cross-browser resilience`
+        ],
+        benchmark: `Enterprise Web Stack`,
+        iconType: `cube`
+      },
+      {
+        id: `business-website`,
+        category: `web`,
+        title: `Business Website`,
+        tagline: `Authoritative digital presence engineered to convert corporate stakeholders.`,
+        description: `Executive corporate websites showcasing company heritage, leadership credentials, service catalogues, and structured lead-capture funnels.`,
+        features: [
+          `Executive leadership & corporate profile modules`,
+          `Structured enquiry routing & CRM-ready forms`,
+          `Technical SEO schema & multi-region readiness`,
+          `Brand-aligned glassmorphic UI design`
+        ],
+        benchmark: `Corporate Identity Hub`,
+        iconType: `shield`
+      },
+      {
+        id: `procurement-website`,
+        category: `procurement`,
+        title: `Procurement-Based Website`,
+        tagline: `Transparent tender, RFQ/RFP, and vendor lifecycle portals for organisations.`,
+        description: `Dedicated procurement platforms supporting vendor registration, sealed tender document submissions, compliance checklists, and automated bid comparison matrices.`,
+        features: [
+          `Vendor onboarding & KYC document verification vault`,
+          `Automated RFQ / RFP tender publishing & alerts`,
+          `Multi-stage approval workflow & audit logging`,
+          `Real-time supplier bid comparison tables`
+        ],
+        benchmark: `B2B / Institutional Tender Portal`,
+        iconType: `network`
+      },
+      {
+        id: `app-development`,
+        category: `apps`,
+        title: `App Development`,
+        tagline: `Cloud-ready web and operational applications for complex business logic.`,
+        description: `Interactive operational tools, enterprise dashboards, and SaaS applications designed to streamline internal processes and unify distributed teams.`,
+        features: [
+          `Real-time data dashboards & analytical views`,
+          `Granular role-based access control (RBAC)`,
+          `Automated reporting & CSV/JSON export engines`,
+          `Modular microservice & cloud deployment readiness`
+        ],
+        benchmark: `Enterprise SaaS & Operations`,
+        iconType: `layers`
+      },
+      {
+        id: `online-store`,
+        category: `commerce`,
+        title: `Online Store`,
+        tagline: `High-conversion digital storefronts built for seamless retail growth.`,
+        description: `Complete e-commerce storefronts featuring structured product catalogues, fast faceted filtering, streamlined cart journeys, and reliable payment gateway orchestration.`,
+        features: [
+          `Faceted product search, variants & SKU tracking`,
+          `Optimised checkout & order confirmation flows`,
+          `Automated stock alerts & invoice generation`,
+          `Mobile-first storefront ergonomics`
+        ],
+        benchmark: `D2C / Retail Commerce`,
+        iconType: `bag`
+      },
+      {
+        id: `mobile-app`,
+        category: `apps`,
+        title: `Mobile App`,
+        tagline: `Responsive iOS and Android applications crafted for field and customer use.`,
+        description: `Cross-platform and native mobile experiences featuring offline data caching, push notification telemetry, and touch-optimised ergonomics.`,
+        features: [
+          `Unified iOS & Android engineering`,
+          `Biometric authentication & encrypted local state`,
+          `Push notification & real-time sync pipelines`,
+          `44px+ touch-target ergonomic interfaces`
+        ],
+        benchmark: `iOS & Android Mobility`,
+        iconType: `phone`
+      },
+      {
+        id: `customised-store`,
+        category: `commerce`,
+        title: `Customised Store`,
+        tagline: `Bespoke B2B/B2C commerce engines with custom pricing and configurators.`,
+        description: `Tailored e-commerce architectures built for non-standard retail models, including tiered wholesale pricing, interactive product configurators, and ERP synchronisation.`,
+        features: [
+          `Interactive product & quotation configurators`,
+          `Account-specific wholesale & volume pricing tiers`,
+          `Custom ERP, warehousing & logistics connectors`,
+          `Multi-currency & GST-compliant invoicing logic`
+        ],
+        benchmark: `Bespoke B2B Commerce`,
+        iconType: `sliders`
+      },
+      {
+        id: `website-redesign`,
+        category: `apps`,
+        title: `Website Redesign`,
+        tagline: `Modernise legacy sites with zero downtime and elevated conversion clarity.`,
+        description: `Comprehensive visual, structural, and performance overhaul of ageing websites—preserving URL equity while upgrading UI craft, mobile responsiveness, and security.`,
+        features: [
+          `Full UX audit & information architecture renewal`,
+          `Modern responsive grid & glassmorphic refresh`,
+          `Zero-downtime migration & URL redirect mapping`,
+          `Measurable speed & accessibility uplift`
+        ],
+        benchmark: `Legacy Modernisation`,
+        iconType: `refresh`
+      }
+    ];
+
+    const PORTFOLIO_DATA = [
+      {
+        id: `case-procurement`,
+        title: `Apex Industrial Procurement Portal`,
+        category: `Procurement`,
+        serviceLine: `Procurement-Based Website`,
+        summary: `End-to-end vendor onboarding, digital tender vault, and automated RFQ evaluation workspace for multi-plant industrial sourcing.`,
+        challenge: `Manual spreadsheet tendering caused delayed supplier evaluations, inconsistent compliance checks, and fragmented audit histories.`,
+        solution: `Engineered a unified procurement portal with structured vendor KYC verification, timestamped bid sealing, and instant side-by-side comparison matrices.`,
+        deliverables: [`Vendor KYC Vault`, `RFQ/RFP Engine`, `Audit Matrix`, `Role-Based Access`],
+        accent: `primary`
+      },
+      {
+        id: `case-corporate`,
+        title: `Vanguard Corporate & Investor Hub`,
+        category: `Corporate`,
+        serviceLine: `Business Website & Website Redesign`,
+        summary: `High-authority corporate headquarters site featuring interactive leadership briefings, governance documents, and stakeholder enquiry routing.`,
+        challenge: `An outdated legacy website failed mobile usability benchmarks and obscured core corporate capabilities from institutional partners.`,
+        solution: `Delivered a full architecture redesign with glassmorphic corporate storytelling, executive credential hubs, and direct enquiry pipelines.`,
+        deliverables: [`Executive Brand System`, `Governance Library`, `98 Lighthouse Score`, `Lead Routing`],
+        accent: `secondary`
+      },
+      {
+        id: `case-custom-store`,
+        title: `Aurelia Bespoke Retail Engine`,
+        category: `E-Commerce`,
+        serviceLine: `Customised Store & Online Store`,
+        summary: `Customised storefront featuring live product configuration, tiered B2B wholesale pricing, and automated GST invoice workflows.`,
+        challenge: `Standard off-the-shelf templates could not support bespoke unit dimensions, dealer pricing tiers, or custom order approvals.`,
+        solution: `Built a customised store with real-time dimension pricing calculators, dealer portals, and synchronised warehouse inventory telemetry.`,
+        deliverables: [`Custom Configurator`, `Wholesale Tiers`, `GST Invoicing`, `Inventory Sync`],
+        accent: `primary`
+      },
+      {
+        id: `case-mobile`,
+        title: `LogiTrack Dispatch & Field Mobile Suite`,
+        category: `Mobile`,
+        serviceLine: `Mobile App & App Development`,
+        summary: `Cross-platform iOS and Android field operations app enabling offline delivery verification, live route status, and instant supervisor alerts.`,
+        challenge: `Field teams operating in low-connectivity zones experienced frequent data loss and delayed dispatch confirmations.`,
+        solution: `Implemented an offline-first mobile app architecture with encrypted local queueing, biometric sign-in, and automated cloud reconciliation.`,
+        deliverables: [`iOS & Android App`, `Offline Sync Queue`, `Biometric Auth`, `Ops Dashboard`],
+        accent: `secondary`
+      },
+      {
+        id: `case-dev`,
+        title: `Meridian FinServe Enterprise Portal`,
+        category: `Corporate`,
+        serviceLine: `Website Development`,
+        summary: `Custom-developed advisory portal combining interactive eligibility tools, encrypted document intake, and client self-service.`,
+        challenge: `Prospective clients struggled to navigate dense regulatory disclosures and initiate consultations efficiently.`,
+        solution: `Crafted a structured full-stack web platform with guided intake forms, modular resource hubs, and instant executive notifications.`,
+        deliverables: [`Full-Stack Web App`, `Interactive Intake`, `WCAG AA UI`, `API Gateway`],
+        accent: `primary`
+      },
+      {
+        id: `case-wholesale`,
+        title: `Heritage Textiles B2B Online Store`,
+        category: `E-Commerce`,
+        serviceLine: `Online Store & Website Redesign`,
+        summary: `Digital wholesale catalogue and bulk ordering platform transitioning a 25-year trading house into modern online commerce.`,
+        challenge: `Trade buyers relied entirely on phone catalogues, creating order-entry bottlenecks and delayed stock visibility.`,
+        solution: `Launched an intuitive online store with instant swatch previews, bulk carton ordering, and real-time dispatch tracking.`,
+        deliverables: [`Digital Catalogue`, `Bulk Cart Engine`, `Order Tracking`, `UX Modernisation`],
+        accent: `secondary`
+      }
+    ];
+
+    const STUDIO_MEDIA_PRESETS = {
+      image: [
+        { id: `svg-arch`, label: `3D Enterprise Cloud Architecture` },
+        { id: `svg-procurement`, label: `Procurement Tender Matrix Graphic` },
+        { id: `svg-commerce`, label: `Bespoke E-Commerce Storefront Grid` }
+      ],
+      video: [
+        { id: `motion-network`, label: `Animated 3D Node Network Loop` },
+        { id: `motion-telemetry`, label: `Live Systems Telemetry Motion Reel` }
+      ]
+    };
+
+    function getDefaultState() {
+      return {
+        currentPage: `home`,
+        adminUnlocked: false,
+        cmsSelectedPage: `home`,
+        theme: {
+          bodySize: 16,
+          headlineSize: 46,
+          fontColor: `#ffffff`,
+          accentColor: `#38bdf8`,
+          pageBg: `#050b1a`,
+          tableBg: `#09142c`
+        },
+        texts: {
+          home: {
+            kicker: `MUMBAI • ENTERPRISE DIGITAL CONSULTANCY`,
+            heroTitle: `Engineering Resilient Digital Platforms for Modern Enterprises`,
+            heroIntro: `Rudra Consultancy architects high-performance websites, procurement-grade portals, bespoke e-commerce stores, and scalable mobile applications. Guided by strategic clarity and precision engineering, we transform complex business workflows into enduring digital assets.`,
+            overviewTitle: `Precision Consultancy Built on Trust & Technical Depth`,
+            overviewBody: `Operating from Mulund West, Mumbai, Rudra Consultancy partners with growing enterprises, institutional buyers, and retail brands across India and international markets. From foundational corporate websites to procurement-based tender systems and custom-built commerce platforms, every engagement is delivered with rigorous engineering standards.`,
+            mdQuote: `“Technology only creates lasting enterprise value when it is anchored in reliability, transparent governance, and measurable outcomes for the client. At Rudra Consultancy, every digital platform we build carries our personal commitment to excellence.”`
+          },
+          services: {
+            pageTitle: `Enterprise Services & Solutions`,
+            pageIntro: `Explore our eight core engineering practices. Select a domain filter to focus on specific deliverables, inspect 3D-styled technical specifications, or request a tailored proposal routed directly to our Managing Director.`
+          },
+          portfolio: {
+            pageTitle: `Representative Portfolio Showcase`,
+            pageIntro: `Review architectural blueprints and solution deliverables across corporate websites, procurement portals, bespoke e-commerce platforms, and mobile applications. Select any card to open the full technical brief.`
+          },
+          contact: {
+            pageTitle: `Contact Rudra Consultancy`,
+            pageIntro: `Discuss your website development, procurement portal, e-commerce, or mobile application requirements. All enquiries submitted below are validated and routed directly to Managing Director Mrs. Savita J. Tiwari.`
+          }
+        },
+        mediaByPage: {
+          home: [],
+          services: [],
+          portfolio: [],
+          contact: []
+        },
+        enquiries: []
+      };
+    }
+
+    let appState = getDefaultState();
+    let activeServiceFilter = `all`;
+    let activePortfolioFilter = `all`;
+    let sessionTempBlobUrls = {};
+
+    /* ==================== STATE PERSISTENCE (notebookAppApi) ==================== */
+    function cloneSafeStateForPersistence(stateObj) {
+      const cleanedMedia = { home: [], services: [], portfolio: [], contact: [] };
+      const pages = [`home`, `services`, `portfolio`, `contact`];
+      for (let i = 0; i < pages.length; i++) {
+        const p = pages[i];
+        const list = (stateObj.mediaByPage && stateObj.mediaByPage[p]) ? stateObj.mediaByPage[p] : [];
+        cleanedMedia[p] = list.map(function (item) {
+          let safeUrl = item.customUrl || ``;
+          // Never persist raster data URIs or transient blob URLs in setAppState
+          if (safeUrl.indexOf(`blob:`) === 0) safeUrl = ``;
+          if (/^data:image\/(png|jpeg|jpg|gif|webp|bmp|ico|avif|tiff)/i.test(safeUrl)) safeUrl = ``;
+          if (/^data:application\/octet-stream/i.test(safeUrl)) safeUrl = ``;
+          return {
+            id: item.id,
+            type: item.type,
+            presetId: item.presetId,
+            title: item.title,
+            customUrl: safeUrl
+          };
+        });
+      }
+      return {
+        currentPage: stateObj.currentPage,
+        cmsSelectedPage: stateObj.cmsSelectedPage,
+        theme: stateObj.theme,
+        texts: stateObj.texts,
+        mediaByPage: cleanedMedia,
+        enquiries: (stateObj.enquiries || []).slice(0, 20)
+      };
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(cloneSafeStateForPersistence(appState));
+        } catch (err) {
+          console.warn(`State persistence warning:`, err);
+        }
+      }
+    }
+
+    function mergeSavedState(saved) {
+      const def = getDefaultState();
+      if (!saved || typeof saved !== `object`) return def;
+      return {
+        currentPage: saved.currentPage || def.currentPage,
+        adminUnlocked: false,
+        cmsSelectedPage: saved.cmsSelectedPage || def.cmsSelectedPage,
+        theme: Object.assign({}, def.theme, saved.theme || {}),
+        texts: {
+          home: Object.assign({}, def.texts.home, (saved.texts && saved.texts.home) || {}),
+          services: Object.assign({}, def.texts.services, (saved.texts && saved.texts.services) || {}),
+          portfolio: Object.assign({}, def.texts.portfolio, (saved.texts && saved.texts.portfolio) || {}),
+          contact: Object.assign({}, def.texts.contact, (saved.texts && saved.texts.contact) || {})
+        },
+        mediaByPage: Object.assign({}, def.mediaByPage, saved.mediaByPage || {}),
+        enquiries: Array.isArray(saved.enquiries) ? saved.enquiries : []
+      };
+    }
+
+    /* ==================== NAVIGATION ==================== */
+    function navigateTo(pageKey) {
+      const validPages = [`home`, `services`, `portfolio`, `contact`, `admin`];
+      if (validPages.indexOf(pageKey) === -1) pageKey = `home`;
+      appState.currentPage = pageKey;
+
+      const sections = document.querySelectorAll(`.page-section`);
+      for (let i = 0; i < sections.length; i++) {
+        sections[i].classList.remove(`is-active`);
+      }
+      const target = document.getElementById(`page-` + pageKey);
+      if (target) target.classList.add(`is-active`);
+
+      const navBtns = document.querySelectorAll(`.nav-btn`);
+      for (let i = 0; i < navBtns.length; i++) {
+        const btn = navBtns[i];
+        if (btn.dataset.page === pageKey) {
+          btn.classList.add(`is-active`);
+        } else {
+          btn.classList.remove(`is-active`);
+        }
+      }
+
+      const mainNav = document.getElementById(`main-nav`);
+      const mobileBtn = document.getElementById(`mobile-nav-btn`);
+      if (mainNav && mainNav.classList.contains(`is-open`)) {
+        mainNav.classList.remove(`is-open`);
+        if (mobileBtn) mobileBtn.setAttribute(`aria-expanded`, `false`);
+      }
+
+      window.scrollTo({ top: 0, behavior: `smooth` });
+      if (pageKey === `home` && threeState.renderer) {
+        resizeThreeScene();
+      }
+      persistState();
+    }
+
+    function toggleMobileNav() {
+      const mainNav = document.getElementById(`main-nav`);
+      const btn = document.getElementById(`mobile-nav-btn`);
+      if (!mainNav) return;
+      const isOpen = mainNav.classList.toggle(`is-open`);
+      if (btn) btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+    }
+
+    /* ==================== APPLY CMS THEME & TEXTS ==================== */
+    function applyThemeTokens() {
+      const t = appState.theme;
+      const root = document.documentElement;
+      root.style.setProperty(`--body-size`, t.bodySize + `px`);
+      root.style.setProperty(`--display-size`, t.headlineSize + `px`);
+      root.style.setProperty(`--on-surface`, t.fontColor);
+      root.style.setProperty(`--primary`, t.accentColor);
+      root.style.setProperty(`--background`, t.pageBg);
+      root.style.setProperty(`--table-bg`, t.tableBg);
+      root.style.setProperty(`--surface-container`, `color-mix(in srgb, ` + t.tableBg + ` 82%, transparent)`);
+    }
+
+    function applyAllTextsToDom() {
+      const tx = appState.texts;
+      const setMap = [
+        [`cms-home-kicker`, tx.home.kicker],
+        [`home-hero-title`, tx.home.heroTitle],
+        [`cms-home-intro`, tx.home.heroIntro],
+        [`cms-home-overview-title`, tx.home.overviewTitle],
+        [`cms-home-overview-body`, tx.home.overviewBody],
+        [`cms-home-md-quote`, tx.home.mdQuote],
+        [`services-page-title`, tx.services.pageTitle],
+        [`cms-services-intro`, tx.services.pageIntro],
+        [`portfolio-page-title`, tx.portfolio.pageTitle],
+        [`cms-portfolio-intro`, tx.portfolio.pageIntro],
+        [`contact-page-title`, tx.contact.pageTitle],
+        [`cms-contact-intro`, tx.contact.pageIntro]
+      ];
+      for (let i = 0; i < setMap.length; i++) {
+        const el = document.getElementById(setMap[i][0]);
+        if (el) el.textContent = setMap[i][1];
+      }
+    }
+
+    /* ==================== SERVICES RENDERING ==================== */
+    function getService3DSvg(iconType) {
+      const shapes = {
+        cube: `<polygon points="34,6 60,20 60,48 34,62 8,48 8,20" fill="var(--royal-navy)" stroke="var(--primary)" stroke-width="2"/><polygon points="34,6 60,20 34,34 8,20" fill="var(--royal-blue)" opacity="0.7"/><line x1="34" y1="34" x2="34" y2="62" stroke="var(--secondary)" stroke-width="2"/>`,
+        shield: `<path d="M34 6 L58 16 V34 C58 49 47 58 34 63 C21 58 10 49 10 34 V16 Z" fill="var(--royal-navy)" stroke="var(--secondary)" stroke-width="2"/><path d="M24 34 L31 41 L45 27" fill="none" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round"/>`,
+        network: `<circle cx="34" cy="14" r="6" fill="var(--secondary)"/><circle cx="14" cy="48" r="6" fill="var(--primary)"/><circle cx="54" cy="48" r="6" fill="var(--primary)"/><line x1="34" y1="20" x2="17" y2="43" stroke="var(--on-surface)" stroke-width="2"/><line x1="34" y1="20" x2="51" y2="43" stroke="var(--on-surface)" stroke-width="2"/><line x1="20" y1="48" x2="48" y2="48" stroke="var(--secondary)" stroke-width="2"/>`,
+        layers: `<polygon points="34,10 60,22 34,34 8,22" fill="var(--primary)" opacity="0.8"/><polygon points="34,24 60,36 34,48 8,36" fill="var(--royal-blue)" stroke="var(--secondary)" stroke-width="1.5"/><polygon points="34,38 60,50 34,62 8,50" fill="var(--royal-navy)" stroke="var(--primary)" stroke-width="1.5"/>`,
+        bag: `<rect x="14" y="22" width="40" height="36" rx="5" fill="var(--royal-navy)" stroke="var(--primary)" stroke-width="2"/><path d="M24 22 V17 C24 11 44 11 44 17 V22" fill="none" stroke="var(--secondary)" stroke-width="2.5"/><circle cx="34" cy="40" r="6" fill="var(--secondary)"/>`,
+        phone: `<rect x="20" y="6" width="28" height="56" rx="6" fill="var(--royal-navy)" stroke="var(--secondary)" stroke-width="2"/><rect x="24" y="13" width="20" height="38" rx="2" fill="var(--royal-blue)" opacity="0.65"/><circle cx="34" cy="56" r="2.5" fill="var(--on-surface)"/>`,
+        sliders: `<line x1="12" y1="20" x2="56" y2="20" stroke="var(--outline)" stroke-width="3"/><circle cx="26" cy="20" r="6" fill="var(--secondary)"/><line x1="12" y1="36" x2="56" y2="36" stroke="var(--outline)" stroke-width="3"/><circle cx="44" cy="36" r="6" fill="var(--primary)"/><line x1="12" y1="52" x2="56" y2="52" stroke="var(--outline)" stroke-width="3"/><circle cx="30" cy="52" r="6" fill="var(--on-surface)"/>`,
+        refresh: `<circle cx="34" cy="34" r="22" fill="var(--royal-navy)" stroke="var(--primary)" stroke-width="2" stroke-dasharray="95 28"/><polygon points="52,18 59,28 45,27" fill="var(--secondary)"/><polygon points="16,50 9,40 23,41" fill="var(--secondary)"/>`
+      };
+      return `<svg class="floating-3d-icon" viewBox="0 0 68 68" width="68" height="68" aria-hidden="true">` + (shapes[iconType] || shapes.cube) + `</svg>`;
+    }
+
+    function filterServices(cat, btn) {
+      activeServiceFilter = cat;
+      const bar = btn ? btn.parentElement : null;
+      if (bar) {
+        const chips = bar.querySelectorAll(`.filter-chip`);
+        for (let i = 0; i < chips.length; i++) chips[i].classList.remove(`is-active`);
+        btn.classList.add(`is-active`);
+      }
+      renderServices();
+    }
+
+    function requestServiceProposal(serviceName) {
+      navigateTo(`contact`);
+      const selectEl = document.getElementById(`contact-service`);
+      if (selectEl) selectEl.value = serviceName;
+      const msgEl = document.getElementById(`contact-message`);
+      if (msgEl && !msgEl.value.trim()) {
+        msgEl.value = `We would like to discuss a proposal for ` + serviceName + ` with Rudra Consultancy.`;
+      }
+    }
+
+    function renderServices() {
+      const grid = document.getElementById(`services-grid`);
+      const tbody = document.getElementById(`services-matrix-body`);
+      if (!grid || !tbody) return;
+
+      const filtered = SERVICES_DATA.filter(function (s) {
+        if (activeServiceFilter === `all`) return true;
+        return s.category === activeServiceFilter;
+      });
+
+      let cardsHtml = ``;
+      for (let i = 0; i < filtered.length; i++) {
+        const s = filtered[i];
+        let featHtml = ``;
+        for (let j = 0; j < s.features.length; j++) {
+          featHtml += `<li><span class="feature-dot" aria-hidden="true">▸</span><span>` + s.features[j] + `</span></li>`;
+        }
+        cardsHtml += `
+          <div class="card-wrapper">
+            <article class="glass-panel is-interactive tilt-card" style="height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-sm);">
+                  ` + getService3DSvg(s.iconType) + `
+                  <span class="badge-neon">` + s.benchmark + `</span>
+                </div>
+                <h2 class="subhead neon-highlight">` + s.title + `</h2>
+                <p style="color: var(--on-surface); font-weight: 600; margin: 0 0 var(--space-sm) 0;">` + s.tagline + `</p>
+                <p class="body-copy" style="font-size: 0.94rem;">` + s.description + `</p>
+                <ul class="feature-list">` + featHtml + `</ul>
+              </div>
+              <div style="padding-top: var(--space-md); border-top: 1px solid var(--outline-variant);">
+                <button type="button" class="btn-neon" style="width: 100%;" onclick="requestServiceProposal('` + s.title + `')">
+                  Request Proposal for ` + s.title + `
+                </button>
+              </div>
+            </article>
+          </div>
+        `;
+      }
+      grid.innerHTML = cardsHtml;
+
+      let rowsHtml = ``;
+      for (let i = 0; i < SERVICES_DATA.length; i++) {
+        const s = SERVICES_DATA[i];
+        rowsHtml += `
+          <tr>
+            <td><strong style="color: var(--on-surface);">` + s.title + `</strong></td>
+            <td>` + s.tagline + `</td>
+            <td><span class="badge-neon">` + s.benchmark + `</span></td>
+            <td><button type="button" class="btn-neon" onclick="requestServiceProposal('` + s.title + `')">Enquire</button></td>
+          </tr>
+        `;
+      }
+      tbody.innerHTML = rowsHtml;
+      attachTiltListeners();
+    }
+
+    /* ==================== PORTFOLIO RENDERING & MODAL ==================== */
+    function getPortfolioThumbSvg(item) {
+      if (item.category === `Procurement`) {
+        return `<svg viewBox="0 0 320 150" width="100%" height="150" aria-hidden="true">
+          <rect x="20" y="16" width="280" height="118" rx="8" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5"/>
+          <rect x="34" y="30" width="90" height="14" rx="3" fill="var(--secondary)" opacity="0.8"/>
+          <rect x="34" y="54" width="252" height="18" rx="3" fill="var(--royal-navy)" stroke="var(--outline-variant)"/>
+          <rect x="34" y="78" width="252" height="18" rx="3" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <rect x="34" y="102" width="180" height="18" rx="3" fill="var(--royal-navy)" stroke="var(--secondary)"/>
+          <circle cx="266" cy="111" r="9" fill="var(--positive)"/>
+        </svg>`;
+      }
+      if (item.category === `E-Commerce`) {
+        return `<svg viewBox="0 0 320 150" width="100%" height="150" aria-hidden="true">
+          <rect x="20" y="16" width="280" height="118" rx="8" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <rect x="34" y="30" width="76" height="86" rx="6" fill="var(--royal-navy)" stroke="var(--primary)"/>
+          <rect x="122" y="30" width="76" height="86" rx="6" fill="var(--royal-navy)" stroke="var(--secondary)"/>
+          <rect x="210" y="30" width="76" height="86" rx="6" fill="var(--royal-navy)" stroke="var(--primary)"/>
+          <circle cx="72" cy="60" r="14" fill="var(--primary)" opacity="0.5"/>
+          <circle cx="160" cy="60" r="14" fill="var(--secondary)" opacity="0.7"/>
+          <circle cx="248" cy="60" r="14" fill="var(--primary)" opacity="0.5"/>
+        </svg>`;
+      }
+      if (item.category === `Mobile`) {
+        return `<svg viewBox="0 0 320 150" width="100%" height="150" aria-hidden="true">
+          <rect x="88" y="14" width="64" height="122" rx="10" fill="var(--background)" stroke="var(--secondary)" stroke-width="2"/>
+          <rect x="168" y="14" width="64" height="122" rx="10" fill="var(--royal-navy)" stroke="var(--primary)" stroke-width="2"/>
+          <circle cx="120" cy="62" r="16" fill="none" stroke="var(--secondary)" stroke-width="2"/>
+          <path d="M112 62 L118 68 L129 56" fill="none" stroke="var(--positive)" stroke-width="2.5"/>
+          <rect x="178" y="32" width="44" height="24" rx="4" fill="var(--primary)" opacity="0.45"/>
+          <rect x="178" y="64" width="44" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 320 150" width="100%" height="150" aria-hidden="true">
+        <rect x="20" y="16" width="280" height="118" rx="8" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5"/>
+        <path d="M36 108 L92 78 L146 88 L206 46 L282 36" fill="none" stroke="var(--secondary)" stroke-width="3"/>
+        <circle cx="206" cy="46" r="5" fill="var(--on-surface)"/>
+        <circle cx="282" cy="36" r="6" fill="var(--secondary)"/>
+        <rect x="36" y="28" width="110" height="18" rx="4" fill="var(--royal-navy)" stroke="var(--outline)"/>
+      </svg>`;
+    }
+
+    function filterPortfolio(cat, btn) {
+      activePortfolioFilter = cat;
+      const bar = btn ? btn.parentElement : null;
+      if (bar) {
+        const chips = bar.querySelectorAll(`.filter-chip`);
+        for (let i = 0; i < chips.length; i++) chips[i].classList.remove(`is-active`);
+        btn.classList.add(`is-active`);
+      }
+      renderPortfolio();
+    }
+
+    function renderPortfolio() {
+      const grid = document.getElementById(`portfolio-grid`);
+      if (!grid) return;
+
+      const filtered = PORTFOLIO_DATA.filter(function (item) {
+        if (activePortfolioFilter === `all`) return true;
+        return item.category === activePortfolioFilter;
+      });
+
+      let html = ``;
+      for (let i = 0; i < filtered.length; i++) {
+        const p = filtered[i];
+        let tagsHtml = ``;
+        for (let j = 0; j < p.deliverables.length; j++) {
+          tagsHtml += `<span class="badge-neon">` + p.deliverables[j] + `</span>`;
+        }
+        html += `
+          <article class="glass-panel is-interactive tilt-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div class="portfolio-thumb">` + getPortfolioThumbSvg(p) + `</div>
+              <span class="kicker" style="margin-bottom: var(--space-xs);">` + p.serviceLine + `</span>
+              <h2 class="subhead">` + p.title + `</h2>
+              <p class="body-copy" style="font-size: 0.94rem;">` + p.summary + `</p>
+              <div class="tag-row">` + tagsHtml + `</div>
+            </div>
+            <button type="button" class="btn-neon" style="width: 100%;" onclick="openPortfolioModal('` + p.id + `')">
+              Inspect Deliverable Blueprint
+            </button>
+          </article>
+        `;
+      }
+      grid.innerHTML = html;
+      attachTiltListeners();
+    }
+
+    function openPortfolioModal(caseId) {
+      const item = PORTFOLIO_DATA.find(function (p) { return p.id === caseId; });
+      if (!item) return;
+      const modal = document.getElementById(`portfolio-modal`);
+      const catEl = document.getElementById(`modal-case-category`);
+      const titleEl = document.getElementById(`modal-case-title`);
+      const bodyEl = document.getElementById(`modal-case-body`);
+      if (!modal || !catEl || !titleEl || !bodyEl) return;
+
+      catEl.textContent = item.category + ` • ` + item.serviceLine;
+      titleEl.textContent = item.title;
+
+      let tagsHtml = ``;
+      for (let i = 0; i < item.deliverables.length; i++) {
+        tagsHtml += `<span class="badge-neon badge-positive">` + item.deliverables[i] + `</span>`;
+      }
+
+      bodyEl.innerHTML = `
+        <div class="portfolio-thumb" style="height: 200px;">` + getPortfolioThumbSvg(item) + `</div>
+        <div style="display: grid; gap: var(--space-md);">
+          <div>
+            <h3 class="subhead neon-highlight">Business Challenge</h3>
+            <p class="body-copy">` + item.challenge + `</p>
+          </div>
+          <div>
+            <h3 class="subhead neon-highlight">Rudra Consultancy Solution</h3>
+            <p class="body-copy">` + item.solution + `</p>
+          </div>
+          <div>
+            <span class="field-label">Technical Deliverables</span>
+            <div class="tag-row">` + tagsHtml + `</div>
+          </div>
+          <div class="btn-row" style="margin-top: var(--space-sm);">
+            <button type="button" class="btn-primary" onclick="commissionFromPortfolio('` + item.serviceLine + `', '` + item.title + `')">
+              Commission Similar Solution
+            </button>
+            <button type="button" class="btn-neon" onclick="closePortfolioModal()">Back to Portfolio</button>
+          </div>
+        </div>
+      `;
+      modal.classList.add(`is-open`);
+    }
+
+    function closePortfolioModal() {
+      const modal = document.getElementById(`portfolio-modal`);
+      if (modal) modal.classList.remove(`is-open`);
+    }
+
+    function handleModalBackdropClick(evt) {
+      if (evt.target && evt.target.id === `portfolio-modal`) {
+        closePortfolioModal();
+      }
+    }
+
+    function commissionFromPortfolio(serviceLine, caseTitle) {
+      closePortfolioModal();
+      navigateTo(`contact`);
+      const msgEl = document.getElementById(`contact-message`);
+      if (msgEl) {
+        msgEl.value = `We are interested in commissioning a solution similar to "` + caseTitle + `" (` + serviceLine + `).`;
+      }
+    }
+
+    /* ==================== CONTACT US & EMAIL DISPATCH SIMULATION ==================== */
+    function copyTextValue(val, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).catch(function () {});
+      }
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = `Copied`;
+        setTimeout(function () { btn.textContent = orig; }, 1600);
+      }
+    }
+
+    function handleContactSubmit(evt) {
+      evt.preventDefault();
+      const nameEl = document.getElementById(`contact-name`);
+      const orgEl = document.getElementById(`contact-org`);
+      const emailEl = document.getElementById(`contact-email`);
+      const phoneEl = document.getElementById(`contact-phone`);
+      const serviceEl = document.getElementById(`contact-service`);
+      const msgEl = document.getElementById(`contact-message`);
+      const statusArea = document.getElementById(`contact-status-area`);
+      const submitBtn = document.getElementById(`contact-submit-btn`);
+
+      if (!nameEl || !emailEl || !phoneEl || !serviceEl || !msgEl || !statusArea) return;
+
+      const errName = document.getElementById(`err-contact-name`);
+      const errEmail = document.getElementById(`err-contact-email`);
+      const errPhone = document.getElementById(`err-contact-phone`);
+      const errMsg = document.getElementById(`err-contact-message`);
+
+      [nameEl, emailEl, phoneEl, msgEl].forEach(function (el) { el.classList.remove(`is-error`); });
+      [errName, errEmail, errPhone, errMsg].forEach(function (el) { if (el) el.textContent = ``; });
+
+      let valid = true;
+      const nameVal = nameEl.value.trim();
+      const emailVal = emailEl.value.trim();
+      const phoneVal = phoneEl.value.trim();
+      const msgVal = msgEl.value.trim();
+      const orgVal = orgEl ? orgEl.value.trim() : ``;
+      const serviceVal = serviceEl.value;
+
+      if (nameVal.length < 2) {
+        valid = false;
+        nameEl.classList.add(`is-error`);
+        if (errName) errName.textContent = `Please enter your full name (minimum 2 characters).`;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        valid = false;
+        emailEl.classList.add(`is-error`);
+        if (errEmail) errEmail.textContent = `Please enter a valid email address so we can reply.`;
+      }
+      if (phoneVal.replace(/\D/g, ``).length < 8) {
+        valid = false;
+        phoneEl.classList.add(`is-error`);
+        if (errPhone) errPhone.textContent = `Please enter a valid contact phone number (at least 8 digits).`;
+      }
+      if (msgVal.length < 15) {
+        valid = false;
+        msgEl.classList.add(`is-error`);
+        if (errMsg) errMsg.textContent = `Please provide at least 15 characters describing your requirements.`;
+      }
+
+      if (!valid) {
+        statusArea.innerHTML = `<div class="status-banner is-error">Please review the highlighted fields above before dispatching.</div>`;
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = `Routing to savitatiwari@rudraconsultancy.net…`;
+      }
+      statusArea.innerHTML = `<div class="status-banner">Encrypting payload and routing enquiry to Mrs. Savita J. Tiwari…</div>`;
+
+      setTimeout(function () {
+        const refId = `RC-` + String(Math.floor(100000 + Math.random() * 900000));
+        const timestamp = new Date().toLocaleString(`en-GB`);
+        appState.enquiries.unshift({
+          refId: refId,
+          name: nameVal,
+          org: orgVal || `Direct Client`,
+          email: emailVal,
+          phone: phoneVal,
+          service: serviceVal,
+          message: msgVal,
+          timestamp: timestamp
+        });
+        persistState();
+        renderEnquiryLog();
+
+        statusArea.innerHTML = `
+          <div class="dispatch-receipt">
+            <strong style="color: var(--positive);">Enquiry Dispatched Successfully (Simulated Routing)</strong>
+            <span><strong>Target Recipient:</strong> savitatiwari@rudraconsultancy.net (Mrs. Savita J. Tiwari, Managing Director)</span>
+            <span><strong>Reference ID:</strong> ` + refId + ` • <strong>Timestamp:</strong> ` + timestamp + `</span>
+            <span><strong>Service Selected:</strong> ` + serviceVal + `</span>
+            <span style="color: var(--on-surface-variant);">For urgent assistance, telephone +91 9699733888.</span>
+          </div>
+        `;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `Send Another Enquiry`;
+        }
+        nameEl.value = ``;
+        if (orgEl) orgEl.value = ``;
+        emailEl.value = ``;
+        phoneEl.value = ``;
+        msgEl.value = ``;
+      }, 650);
+    }
+
+    /* ==================== ADMIN PORTAL (AUTH + CMS) ==================== */
+    function updateAdminLockBadge() {
+      const dot = document.getElementById(`nav-admin-dot`);
+      if (!dot) return;
+      if (appState.adminUnlocked) {
+        dot.classList.add(`is-unlocked`);
+      } else {
+        dot.classList.remove(`is-unlocked`);
+      }
+    }
+
+    function toggleAdminPasswordVis(btn) {
+      const pwd = document.getElementById(`admin-pwd-input`);
+      if (!pwd) return;
+      if (pwd.type === `password`) {
+        pwd.type = `text`;
+        if (btn) btn.textContent = `Hide`;
+      } else {
+        pwd.type = `password`;
+        if (btn) btn.textContent = `Show`;
+      }
+    }
+
+    function handleAdminLogin(evt) {
+      evt.preventDefault();
+      const idEl = document.getElementById(`admin-id-input`);
+      const pwdEl = document.getElementById(`admin-pwd-input`);
+      const msgEl = document.getElementById(`admin-auth-msg`);
+      if (!idEl || !pwdEl || !msgEl) return;
+
+      const idVal = idEl.value.trim();
+      const pwdVal = pwdEl.value.trim();
+
+      if (idVal === `1234` && pwdVal === `5678`) {
+        appState.adminUnlocked = true;
+        msgEl.innerHTML = ``;
+        idEl.value = ``;
+        pwdEl.value = ``;
+        renderAdminGateState();
+      } else {
+        msgEl.innerHTML = `<div class="status-banner is-error">Access denied. Invalid Admin ID or Password. Please verify credentials and try again.</div>`;
+      }
+    }
+
+    function lockAdminPortal() {
+      appState.adminUnlocked = false;
+      renderAdminGateState();
+    }
+
+    function renderAdminGateState() {
+      const gate = document.getElementById(`admin-auth-gate`);
+      const panel = document.getElementById(`admin-cms-panel`);
+      if (!gate || !panel) return;
+      if (appState.adminUnlocked) {
+        gate.style.display = `none`;
+        panel.style.display = `grid`;
+        panel.style.gap = `var(--space-xl)`;
+        renderCmsControls();
+      } else {
+        gate.style.display = `block`;
+        panel.style.display = `none`;
+      }
+      updateAdminLockBadge();
+    }
+
+    const CMS_PAGE_FIELD_DEFS = {
+      home: [
+        { key: `kicker`, label: `Hero Kicker Label`, type: `input` },
+        { key: `heroTitle`, label: `Hero Display Headline`, type: `input` },
+        { key: `heroIntro`, label: `Hero Introduction Copy`, type: `textarea` },
+        { key: `overviewTitle`, label: `Company Overview Heading`, type: `input` },
+        { key: `overviewBody`, label: `Company Overview Narrative`, type: `textarea` },
+        { key: `mdQuote`, label: `Managing Director Quote`, type: `textarea` }
+      ],
+      services: [
+        { key: `pageTitle`, label: `Services Page Headline`, type: `input` },
+        { key: `pageIntro`, label: `Services Introduction`, type: `textarea` }
+      ],
+      portfolio: [
+        { key: `pageTitle`, label: `Portfolio Page Headline`, type: `input` },
+        { key: `pageIntro`, label: `Portfolio Introduction`, type: `textarea` }
+      ],
+      contact: [
+        { key: `pageTitle`, label: `Contact Page Headline`, type: `input` },
+        { key: `pageIntro`, label: `Contact Page Introduction`, type: `textarea` }
+      ]
+    };
+
+    function selectCmsPage(pageKey) {
+      appState.cmsSelectedPage = pageKey;
+      renderCmsTextFields();
+      renderCmsMediaManager();
+      renderCmsLivePreview();
+      persistState();
+    }
+
+    function renderCmsControls() {
+      const pageSel = document.getElementById(`cms-page-select`);
+      if (pageSel) pageSel.value = appState.cmsSelectedPage;
+
+      const t = appState.theme;
+      const bodyS = document.getElementById(`cms-body-size-slider`);
+      const bodyN = document.getElementById(`cms-body-size-num`);
+      const headS = document.getElementById(`cms-head-size-slider`);
+      const headN = document.getElementById(`cms-head-size-num`);
+      const fc = document.getElementById(`cms-font-color`);
+      const ac = document.getElementById(`cms-accent-color`);
+      const pb = document.getElementById(`cms-page-bg`);
+      const tb = document.getElementById(`cms-table-bg`);
+
+      if (bodyS) bodyS.value = t.bodySize;
+      if (bodyN) bodyN.value = t.bodySize;
+      if (headS) headS.value = t.headlineSize;
+      if (headN) headN.value = t.headlineSize;
+      if (fc) fc.value = t.fontColor;
+      if (ac) ac.value = t.accentColor;
+      if (pb) pb.value = t.pageBg;
+      if (tb) tb.value = t.tableBg;
+
+      renderCmsTextFields();
+      updateMediaPresetOptions();
+      renderCmsMediaManager();
+      renderCmsLivePreview();
+      renderEnquiryLog();
+    }
+
+    function renderCmsTextFields() {
+      const container = document.getElementById(`cms-text-fields`);
+      if (!container) return;
+      const pageKey = appState.cmsSelectedPage || `home`;
+      const defs = CMS_PAGE_FIELD_DEFS[pageKey] || [];
+      const pageTexts = appState.texts[pageKey] || {};
+
+      let html = ``;
+      for (let i = 0; i < defs.length; i++) {
+        const d = defs[i];
+        const val = pageTexts[d.key] || ``;
+        if (d.type === `textarea`) {
+          html += `
+            <div class="field-group">
+              <label class="field-label" for="cms-field-` + d.key + `">` + d.label + `</label>
+              <textarea class="field-textarea" id="cms-field-` + d.key + `" oninput="updateCmsText('` + pageKey + `', '` + d.key + `', this.value)">` + escapeHtml(val) + `</textarea>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="field-group">
+              <label class="field-label" for="cms-field-` + d.key + `">` + d.label + `</label>
+              <input type="text" class="field-input" id="cms-field-` + d.key + `" value="` + escapeAttr(val) + `" oninput="updateCmsText('` + pageKey + `', '` + d.key + `', this.value)">
+            </div>
+          `;
+        }
+      }
+      container.innerHTML = html;
+    }
+
+    function updateCmsText(pageKey, fieldKey, newVal) {
+      if (!appState.texts[pageKey]) appState.texts[pageKey] = {};
+      appState.texts[pageKey][fieldKey] = newVal;
+      applyAllTextsToDom();
+      renderCmsLivePreview();
+      persistState();
+    }
+
+    /* Dual-input slider/number sync (separate handlers to avoid snap-back) */
+    function syncBodySizeSlider(val) {
+      const n = Math.max(14, Math.min(22, Number(val) || 16));
+      const numEl = document.getElementById(`cms-body-size-num`);
+      if (numEl) numEl.value = n;
+      appState.theme.bodySize = n;
+      applyThemeTokens();
+      renderCmsLivePreview();
+      persistState();
+    }
+    function syncBodySizeNumber(val) {
+      const n = Math.max(14, Math.min(22, Number(val) || 16));
+      const sliderEl = document.getElementById(`cms-body-size-slider`);
+      if (sliderEl) sliderEl.value = n;
+      appState.theme.bodySize = n;
+      applyThemeTokens();
+      renderCmsLivePreview();
+      persistState();
+    }
+    function syncHeadSizeSlider(val) {
+      const n = Math.max(28, Math.min(64, Number(val) || 46));
+      const numEl = document.getElementById(`cms-head-size-num`);
+      if (numEl) numEl.value = n;
+      appState.theme.headlineSize = n;
+      applyThemeTokens();
+      renderCmsLivePreview();
+      persistState();
+    }
+    function syncHeadSizeNumber(val) {
+      const n = Math.max(28, Math.min(64, Number(val) || 46));
+      const sliderEl = document.getElementById(`cms-head-size-slider`);
+      if (sliderEl) sliderEl.value = n;
+      appState.theme.headlineSize = n;
+      applyThemeTokens();
+      renderCmsLivePreview();
+      persistState();
+    }
+
+    function updateThemeToken(key, hexVal) {
+      appState.theme[key] = hexVal;
+      applyThemeTokens();
+      renderCmsLivePreview();
+      persistState();
+    }
+
+    function applyThemePreset(pageBg, tableBg, fontColor, accentColor) {
+      appState.theme.pageBg = pageBg;
+      appState.theme.tableBg = tableBg;
+      appState.theme.fontColor = fontColor;
+      appState.theme.accentColor = accentColor;
+      applyThemeTokens();
+      renderCmsControls();
+      persistState();
+    }
+
+    /* ==================== CMS MEDIA & VIDEO EMBEDDING ==================== */
+    function updateMediaPresetOptions() {
+      const typeEl = document.getElementById(`cms-media-type`);
+      const presetEl = document.getElementById(`cms-media-preset`);
+      if (!typeEl || !presetEl) return;
+      const list = STUDIO_MEDIA_PRESETS[typeEl.value] || STUDIO_MEDIA_PRESETS.image;
+      let html = ``;
+      for (let i = 0; i < list.length; i++) {
+        html += `<option value="` + list[i].id + `">` + list[i].label + `</option>`;
+      }
+      presetEl.innerHTML = html;
+    }
+
+    function handleLocalMediaUpload(inputEl) {
+      if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+      const file = inputEl.files[0];
+      const url = URL.createObjectURL(file);
+      const urlInput = document.getElementById(`cms-media-url`);
+      const titleInput = document.getElementById(`cms-media-title`);
+      const typeEl = document.getElementById(`cms-media-type`);
+      if (typeEl) {
+        typeEl.value = file.type.indexOf(`video`) === 0 ? `video` : `image`;
+        updateMediaPresetOptions();
+      }
+      if (urlInput) urlInput.value = url;
+      if (titleInput && !titleInput.value.trim()) titleInput.value = file.name;
+    }
+
+    function addMediaToSelectedPage() {
+      const pageKey = appState.cmsSelectedPage || `home`;
+      const typeEl = document.getElementById(`cms-media-type`);
+      const presetEl = document.getElementById(`cms-media-preset`);
+      const titleEl = document.getElementById(`cms-media-title`);
+      const urlEl = document.getElementById(`cms-media-url`);
+      const fileEl = document.getElementById(`cms-media-file`);
+
+      const typeVal = typeEl ? typeEl.value : `image`;
+      const presetVal = presetEl ? presetEl.value : `svg-arch`;
+      const customUrl = urlEl ? urlEl.value.trim() : ``;
+      const titleVal = (titleEl && titleEl.value.trim()) ? titleEl.value.trim() : (typeVal === `video` ? `Interactive Motion Showcase` : `Enterprise Visual Asset`);
+
+      const itemId = `media-` + Date.now();
+      if (customUrl.indexOf(`blob:`) === 0) {
+        sessionTempBlobUrls[itemId] = customUrl;
+      }
+
+      if (!appState.mediaByPage[pageKey]) appState.mediaByPage[pageKey] = [];
+      appState.mediaByPage[pageKey].push({
+        id: itemId,
+        type: typeVal,
+        presetId: presetVal,
+        title: titleVal,
+        customUrl: customUrl
+      });
+
+      if (titleEl) titleEl.value = ``;
+      if (urlEl) urlEl.value = ``;
+      if (fileEl) fileEl.value = ``;
+
+      renderAllPageMedia();
+      renderCmsMediaManager();
+      renderCmsLivePreview();
+      persistState();
+    }
+
+    function removeCmsMedia(pageKey, itemId) {
+      const list = appState.mediaByPage[pageKey] || [];
+      appState.mediaByPage[pageKey] = list.filter(function (m) { return m.id !== itemId; });
+      renderAllPageMedia();
+      renderCmsMediaManager();
+      renderCmsLivePreview();
+      persistState();
+    }
+
+    function renderMediaGraphicHtml(item) {
+      const src = sessionTempBlobUrls[item.id] || item.customUrl;
+      if (src) {
+        if (item.type === `video`) {
+          return `<video src="` + escapeAttr(src) + `" controls autoplay muted loop playsinline></video>`;
+        }
+        return `<img src="` + escapeAttr(src) + `" alt="` + escapeAttr(item.title) + `">`;
+      }
+
+      if (item.type === `video`) {
+        return `<canvas class="cms-motion-canvas" data-motion="` + escapeAttr(item.presetId) + `" width="420" height="190" style="width:100%; height:190px; display:block;"></canvas>`;
+      }
+
+      if (item.presetId === `svg-procurement`) {
+        return `<svg viewBox="0 0 360 170" width="100%" height="170" aria-hidden="true">
+          <rect x="16" y="14" width="328" height="142" rx="8" fill="var(--background)" stroke="var(--primary)"/>
+          <rect x="32" y="30" width="120" height="16" rx="4" fill="var(--secondary)" opacity="0.8"/>
+          <rect x="32" y="58" width="296" height="22" rx="4" fill="var(--royal-navy)" stroke="var(--outline)"/>
+          <rect x="32" y="88" width="296" height="22" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)"/>
+          <rect x="32" y="118" width="210" height="22" rx="4" fill="var(--royal-navy)" stroke="var(--secondary)"/>
+        </svg>`;
+      }
+      if (item.presetId === `svg-commerce`) {
+        return `<svg viewBox="0 0 360 170" width="100%" height="170" aria-hidden="true">
+          <rect x="16" y="14" width="328" height="142" rx="8" fill="var(--background)" stroke="var(--secondary)"/>
+          <rect x="32" y="32" width="90" height="106" rx="6" fill="var(--royal-navy)" stroke="var(--primary)"/>
+          <rect x="135" y="32" width="90" height="106" rx="6" fill="var(--royal-navy)" stroke="var(--secondary)"/>
+          <rect x="238" y="32" width="90" height="106" rx="6" fill="var(--royal-navy)" stroke="var(--primary)"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 360 170" width="100%" height="170" aria-hidden="true">
+        <rect x="16" y="14" width="328" height="142" rx="8" fill="var(--background)" stroke="var(--primary)"/>
+        <circle cx="180" cy="85" r="46" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="8 4"/>
+        <circle cx="180" cy="85" r="22" fill="var(--royal-blue)" opacity="0.65" stroke="var(--on-surface)"/>
+        <circle cx="90" cy="85" r="12" fill="var(--primary)"/><circle cx="270" cy="85" r="12" fill="var(--primary)"/>
+        <line x1="102" y1="85" x2="158" y2="85" stroke="var(--secondary)" stroke-width="2"/>
+        <line x1="202" y1="85" x2="258" y2="85" stroke="var(--secondary)" stroke-width="2"/>
+      </svg>`;
+    }
+
+    function renderAllPageMedia() {
+      const pages = [`home`, `services`, `portfolio`, `contact`];
+      for (let i = 0; i < pages.length; i++) {
+        const p = pages[i];
+        const container = document.getElementById(`cms-media-` + p);
+        if (!container) continue;
+        const list = appState.mediaByPage[p] || [];
+        if (!list.length) {
+          container.innerHTML = ``;
+          continue;
+        }
+        let html = ``;
+        for (let j = 0; j < list.length; j++) {
+          const item = list[j];
+          html += `
+            <div class="glass-panel">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+                <span class="badge-neon">` + (item.type === `video` ? `Motion / Video` : `Visual Media`) + `</span>
+                <span class="hud-readout">CMS Asset</span>
+              </div>
+              <div class="media-stage">` + renderMediaGraphicHtml(item) + `</div>
+              <h3 class="subhead" style="margin-top: var(--space-md); margin-bottom: 0;">` + escapeHtml(item.title) + `</h3>
+            </div>
+          `;
+        }
+        container.innerHTML = html;
+      }
+      initCmsMotionCanvases();
+    }
+
+    function renderCmsMediaManager() {
+      const listEl = document.getElementById(`cms-media-manager-list`);
+      if (!listEl) return;
+      const pageKey = appState.cmsSelectedPage || `home`;
+      const items = appState.mediaByPage[pageKey] || [];
+      if (!items.length) {
+        listEl.innerHTML = `<div class="status-banner">No custom images or videos embedded on <strong>` + pageKey.toUpperCase() + `</strong> yet. Use the controls above to add one.</div>`;
+        return;
+      }
+      let html = ``;
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i];
+        html += `
+          <div class="contact-item" style="justify-content: space-between; align-items: center;">
+            <div>
+              <strong>` + escapeHtml(it.title) + `</strong>
+              <div class="hud-readout">` + it.type.toUpperCase() + ` • ` + it.presetId + `</div>
+            </div>
+            <button type="button" class="btn-neon btn-danger" onclick="removeCmsMedia('` + pageKey + `', '` + it.id + `')">Remove</button>
+          </div>
+        `;
+      }
+      listEl.innerHTML = html;
+    }
+
+    function renderCmsLivePreview() {
+      const box = document.getElementById(`cms-live-preview-box`);
+      if (!box) return;
+      const pageKey = appState.cmsSelectedPage || `home`;
+      const t = appState.theme;
+      const tx = appState.texts[pageKey] || {};
+      const media = appState.mediaByPage[pageKey] || [];
+
+      box.style.backgroundColor = t.pageBg;
+      box.style.color = t.fontColor;
+      box.style.fontSize = t.bodySize + `px`;
+
+      let heading = tx.heroTitle || tx.pageTitle || `Rudra Consultancy`;
+      let body = tx.heroIntro || tx.pageIntro || ``;
+
+      let mediaPreviewHtml = ``;
+      if (media.length) {
+        mediaPreviewHtml = `<div style="margin-top: var(--space-md); display: grid; gap: var(--space-sm);">`;
+        for (let i = 0; i < media.length; i++) {
+          mediaPreviewHtml += `<div class="media-stage" style="min-height: 120px;">` + renderMediaGraphicHtml(media[i]) + `</div>`;
+        }
+        mediaPreviewHtml += `</div>`;
+      }
+
+      box.innerHTML = `
+        <p class="kicker" style="color: ` + t.accentColor + `;">LIVE PREVIEW: PAGE ` + pageKey.toUpperCase() + `</p>
+        <h3 style="font-family: var(--font-headline); font-size: ` + Math.round(t.headlineSize * 0.65) + `px; color: ` + t.fontColor + `; margin: 0 0 var(--space-sm) 0; line-height: 1.15;">` + escapeHtml(heading) + `</h3>
+        <p style="color: ` + t.fontColor + `; opacity: 0.88; margin: 0 0 var(--space-md) 0;">` + escapeHtml(body) + `</p>
+        <div class="table-wrap" style="background: ` + t.tableBg + `; border-color: ` + t.accentColor + `;">
+          <table class="rudra-table">
+            <thead><tr><th style="color: ` + t.accentColor + `;">Sample Table Header</th><th>Status</th></tr></thead>
+            <tbody><tr><td style="color: ` + t.fontColor + `;">Table &amp; Card Background Preview</td><td><span class="badge-neon" style="color: ` + t.accentColor + `;">Live</span></td></tr></tbody>
+          </table>
+        </div>
+        ` + mediaPreviewHtml + `
+      `;
+      initCmsMotionCanvases();
+    }
+
+    function jumpToEditedPage() {
+      navigateTo(appState.cmsSelectedPage || `home`);
+    }
+
+    function renderEnquiryLog() {
+      const box = document.getElementById(`cms-enquiry-log`);
+      if (!box) return;
+      const list = appState.enquiries || [];
+      if (!list.length) {
+        box.innerHTML = `<div class="status-banner">No contact enquiries submitted yet in this workspace.</div>`;
+        return;
+      }
+      let html = ``;
+      for (let i = 0; i < list.length; i++) {
+        const e = list[i];
+        html += `
+          <div class="contact-item" style="flex-direction: column; gap: var(--space-xs);">
+            <div style="display: flex; justify-content: space-between; width: 100%; flex-wrap: wrap;">
+              <strong>` + escapeHtml(e.name) + ` (` + escapeHtml(e.org) + `)</strong>
+              <span class="badge-neon">` + escapeHtml(e.refId) + `</span>
+            </div>
+            <div class="hud-readout">` + escapeHtml(e.service) + ` • ` + escapeHtml(e.email) + ` • ` + escapeHtml(e.phone) + `</div>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">` + escapeHtml(e.message) + `</p>
+          </div>
+        `;
+      }
+      box.innerHTML = html;
+    }
+
+    async function saveCmsStateExplicit() {
+      await persistState();
+      const status = document.getElementById(`cms-save-status`);
+      if (status) {
+        status.innerHTML = `<div class="status-banner is-success">All CMS text, typography, colour tokens, and embedded media have been saved and persisted.</div>`;
+      }
+    }
+
+    function exportCmsConfig() {
+      const jsonStr = JSON.stringify(cloneSafeStateForPersistence(appState), null, 2);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: jsonStr,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `rudra-consultancy-cms-config.json`
+        });
+      }
+    }
+
+    function resetCmsToDefaults(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        setTimeout(function () {
+          if (btn) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset Defaults`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Defaults`;
+      }
+      const keepEnquiries = appState.enquiries || [];
+      appState = getDefaultState();
+      appState.adminUnlocked = true;
+      appState.enquiries = keepEnquiries;
+      applyThemeTokens();
+      applyAllTextsToDom();
+      renderAllPageMedia();
+      renderCmsControls();
+      persistState();
+      const status = document.getElementById(`cms-save-status`);
+      if (status) {
+        status.innerHTML = `<div class="status-banner is-success">CMS typography, colours, and copy restored to Rudra Consultancy defaults.</div>`;
+      }
+    }
+
+    /* ==================== CMS MOTION VIDEO CANVAS LOOP ==================== */
+    let motionCanvasAnimId = null;
+    function initCmsMotionCanvases() {
+      if (motionCanvasAnimId) cancelAnimationFrame(motionCanvasAnimId);
+      const canvases = document.querySelectorAll(`.cms-motion-canvas`);
+      if (!canvases.length) return;
+
+      let phase = 0;
+      function drawMotionFrame() {
+        phase += 0.025;
+        for (let i = 0; i < canvases.length; i++) {
+          const c = canvases[i];
+          const ctx = c.getContext(`2d`);
+          if (!ctx) continue;
+          const w = c.width;
+          const h = c.height;
+          ctx.clearRect(0, 0, w, h);
+
+          ctx.fillStyle = appState.theme.pageBg || `#050b1a`;
+          ctx.fillRect(0, 0, w, h);
+
+          const accent = appState.theme.accentColor || `#38bdf8`;
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 1.6;
+
+          const nodes = [];
+          for (let n = 0; n < 7; n++) {
+            const x = 48 + n * 54;
+            const y = h / 2 + Math.sin(phase + n * 0.85) * 42;
+            nodes.push({ x: x, y: y });
+          }
+
+          ctx.beginPath();
+          for (let n = 0; n < nodes.length; n++) {
+            if (n === 0) ctx.moveTo(nodes[n].x, nodes[n].y);
+            else ctx.lineTo(nodes[n].x, nodes[n].y);
+          }
+          ctx.stroke();
+
+          for (let n = 0; n < nodes.length; n++) {
+            ctx.beginPath();
+            ctx.arc(nodes[n].x, nodes[n].y, 5, 0, Math.PI * 2);
+            ctx.fillStyle = n % 2 === 0 ? `#00e5ff` : `#ffffff`;
+            ctx.fill();
+          }
+        }
+        motionCanvasAnimId = requestAnimationFrame(drawMotionFrame);
+      }
+      motionCanvasAnimId = requestAnimationFrame(drawMotionFrame);
+    }
+
+    /* ==================== 3D HERO WEBGL SCENE (Three.js) ==================== */
+    const threeState = {
+      renderer: null,
+      scene: null,
+      camera: null,
+      group: null,
+      wireframe: false,
+      spinning: true,
+      dragActive: false,
+      prevX: 0,
+      prevY: 0,
+      targetRotX: 0.18,
+      targetRotY: -0.25,
+      animId: null
+    };
+
+    function initHero3DScene() {
+      const stage = document.getElementById(`hero-3d-stage`);
+      if (!stage || typeof THREE === `undefined`) return;
+
+      const width = stage.clientWidth || 460;
+      const height = stage.clientHeight || 390;
+
+      try {
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(width, height);
+        stage.innerHTML = ``;
+        stage.appendChild(renderer.domElement);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+        camera.position.set(0, 0.3, 6.2);
+
+        const ambient = new THREE.AmbientLight(0x93c5fd, 1.1);
+        scene.add(ambient);
+
+        const keyLight = new THREE.DirectionalLight(0x38bdf8, 2.2);
+        keyLight.position.set(4, 5, 6);
+        scene.add(keyLight);
+
+        const rimLight = new THREE.PointLight(0x00e5ff, 2.4, 20);
+        rimLight.position.set(-4, -2, 3);
+        scene.add(rimLight);
+
+        const group = new THREE.Group();
+
+        // Outer metallic orbital rings
+        const ringMat = new THREE.MeshStandardMaterial({
+          color: 0x38bdf8,
+          emissive: 0x0c4a6e,
+          metalness: 0.85,
+          roughness: 0.2
+        });
+        const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.035, 16, 80), ringMat);
+        ring1.rotation.x = Math.PI / 3;
+        group.add(ring1);
+
+        const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.68, 0.028, 16, 80), new THREE.MeshStandardMaterial({
+          color: 0x00e5ff,
+          emissive: 0x083344,
+          metalness: 0.9,
+          roughness: 0.15
+        }));
+        ring2.rotation.y = Math.PI / 2.6;
+        group.add(ring2);
+
+        // Central 3D Sculpted Trishul-R Core
+        const silverMat = new THREE.MeshStandardMaterial({
+          color: 0xe2e8f0,
+          metalness: 0.9,
+          roughness: 0.18
+        });
+        const coreHex = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.22, 6), new THREE.MeshStandardMaterial({
+          color: 0x0f295c,
+          metalness: 0.7,
+          roughness: 0.25,
+          transparent: true,
+          opacity: 0.88
+        }));
+        coreHex.rotation.x = Math.PI / 2;
+        group.add(coreHex);
+
+        // Sculpted 3D "R" pillars + Diagonal Trishul Trident Shaft & Prongs
+        const stem = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.32, 0.34), silverMat);
+        stem.position.set(-0.34, 0, 0.16);
+        group.add(stem);
+
+        const bowl = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.11, 14, 32, Math.PI), silverMat);
+        bowl.rotation.z = -Math.PI / 2;
+        bowl.position.set(-0.08, 0.28, 0.16);
+        group.add(bowl);
+
+        const rLeg = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.78, 0.32), silverMat);
+        rLeg.position.set(0.14, -0.32, 0.16);
+        rLeg.rotation.z = 0.56;
+        group.add(rLeg);
+
+        const trishulMat = new THREE.MeshStandardMaterial({
+          color: 0x00e5ff,
+          emissive: 0x0284c7,
+          metalness: 0.85,
+          roughness: 0.15
+        });
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 2.55, 16), trishulMat);
+        shaft.rotation.z = -Math.PI / 4;
+        shaft.position.set(0.08, 0.08, 0.26);
+        group.add(shaft);
+
+        const centerTip = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.42, 12), trishulMat);
+        centerTip.rotation.z = -Math.PI / 4;
+        centerTip.position.set(1.02, 1.02, 0.26);
+        group.add(centerTip);
+
+        const leftProng = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.36, 12), trishulMat);
+        leftProng.rotation.z = -Math.PI / 6;
+        leftProng.position.set(0.72, 1.05, 0.26);
+        group.add(leftProng);
+
+        const rightProng = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.36, 12), trishulMat);
+        rightProng.rotation.z = -Math.PI / 2.6;
+        rightProng.position.set(1.05, 0.72, 0.26);
+        group.add(rightProng);
+
+        // Orbiting data nodes
+        for (let i = 0; i < 12; i++) {
+          const angle = (i / 12) * Math.PI * 2;
+          const node = new THREE.Mesh(new THREE.OctahedronGeometry(0.09, 0), trishulMat);
+          node.position.set(Math.cos(angle) * 2.1, Math.sin(angle) * 2.1 * 0.55, Math.sin(angle * 2) * 0.7);
+          group.add(node);
+        }
+
+        scene.add(group);
+        threeState.renderer = renderer;
+        threeState.scene = scene;
+        threeState.camera = camera;
+        threeState.group = group;
+
+        stage.addEventListener(`pointerdown`, function (e) {
+          threeState.dragActive = true;
+          threeState.prevX = e.clientX;
+          threeState.prevY = e.clientY;
+        });
+        window.addEventListener(`pointerup`, function () {
+          threeState.dragActive = false;
+        });
+        window.addEventListener(`pointermove`, function (e) {
+          if (!threeState.dragActive) return;
+          const dx = e.clientX - threeState.prevX;
+          const dy = e.clientY - threeState.prevY;
+          threeState.prevX = e.clientX;
+          threeState.prevY = e.clientY;
+          threeState.targetRotY += dx * 0.009;
+          threeState.targetRotX += dy * 0.009;
+        });
+
+        window.addEventListener(`resize`, resizeThreeScene);
+
+        function animate3D() {
+          threeState.animId = requestAnimationFrame(animate3D);
+          if (threeState.spinning && !threeState.dragActive) {
+            threeState.targetRotY += 0.0065;
+          }
+          group.rotation.y += (threeState.targetRotY - group.rotation.y) * 0.08;
+          group.rotation.x += (threeState.targetRotX - group.rotation.x) * 0.08;
+          ring1.rotation.z += 0.004;
+          ring2.rotation.x -= 0.005;
+          renderer.render(scene, camera);
+
+          const tel = document.getElementById(`three-telemetry`);
+          if (tel) {
+            const degY = Math.round(((group.rotation.y * 180) / Math.PI) % 360);
+            tel.textContent = `3D CORE: ` + (threeState.spinning ? `ORBITING` : `PAUSED`) + ` • YAW ` + degY + `°`;
+          }
+        }
+        animate3D();
+      } catch (err) {
+        stage.innerHTML = `<div style="display:flex; height:100%; align-items:center; justify-content:center; color:var(--primary); font-family:var(--font-label);">3D Showcase Active (Software Fallback)</div>`;
+      }
+    }
+
+    function resizeThreeScene() {
+      const stage = document.getElementById(`hero-3d-stage`);
+      if (!stage || !threeState.renderer || !threeState.camera) return;
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      if (w > 0 && h > 0) {
+        threeState.camera.aspect = w / h;
+        threeState.camera.updateProjectionMatrix();
+        threeState.renderer.setSize(w, h);
+      }
+    }
+
+    function toggle3DSpin() {
+      threeState.spinning = !threeState.spinning;
+      const btn = document.getElementById(`btn-3d-spin`);
+      if (btn) btn.textContent = threeState.spinning ? `Pause Orbit` : `Resume Orbit`;
+    }
+
+    function toggle3DWireframe() {
+      threeState.wireframe = !threeState.wireframe;
+      if (threeState.group) {
+        threeState.group.traverse(function (obj) {
+          if (obj.isMesh && obj.material) {
+            obj.material.wireframe = threeState.wireframe;
+          }
+        });
+      }
+      const btn = document.getElementById(`btn-3d-wire`);
+      if (btn) btn.classList.toggle(`is-active`, threeState.wireframe);
+    }
+
+    function reset3DCamera() {
+      threeState.targetRotX = 0.18;
+      threeState.targetRotY = -0.25;
+    }
+
+    /* ==================== 3D TILT HOVER INTERACTION ==================== */
+    function attachTiltListeners() {
+      const cards = document.querySelectorAll(`.tilt-card`);
+      for (let i = 0; i < cards.length; i++) {
+        const card = cards[i];
+        if (card.dataset.tiltBound === `true`) continue;
+        card.dataset.tiltBound = `true`;
+
+        card.addEventListener(`mousemove`, function (e) {
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width - 0.5;
+          const py = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(` + (-py * 6).toFixed(2) + `deg) rotateY(` + (px * 6).toFixed(2) + `deg) translateY(-3px)`;
+        });
+        card.addEventListener(`mouseleave`, function () {
+          card.style.transform = ``;
+        });
+      }
+    }
+
+    /* ==================== HELPERS ==================== */
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`);
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/"/g, `&quot;`);
+    }
+
+    /* ==================== INITIALISATION ==================== */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) appState = mergeSavedState(saved);
+        } catch (err) {
+          console.warn(`Unable to load saved state:`, err);
+        }
+      }
+
+      applyThemeTokens();
+      applyAllTextsToDom();
+      renderServices();
+      renderPortfolio();
+      renderAllPageMedia();
+      renderAdminGateState();
+      navigateTo(appState.currentPage || `home`);
+      initHero3DScene();
+
+      if (typeof lucide !== `undefined` && lucide.createIcons) {
+        lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
