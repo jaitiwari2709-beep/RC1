@@ -152,6 +152,8 @@
 
     /* Header Banner */
     .site-header {
+      position: relative !important;
+      z-index: 1000;
       background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
       backdrop-filter: var(--glass-backdrop);
       border-bottom: var(--neon-border);
@@ -247,6 +249,56 @@
       box-shadow: var(--glow-primary);
       text-shadow: var(--glow-text);
     }
+    /* Demo Dropdown */
+    .demo-menu { position: relative; }
+    .demo-menu .demo-caret { transition: transform var(--dur-short) var(--ease-out); }
+    .demo-menu.is-open .demo-caret { transform: rotate(180deg); }
+    .demo-menu.is-open > .nav-btn {
+      color: var(--secondary);
+      background: color-mix(in srgb, var(--primary) 16%, transparent);
+      border-color: var(--primary);
+    }
+    .demo-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 260px;
+      z-index: 100;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-sm);
+      background: var(--surface-solid);
+      border: var(--neon-border-lit);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-shadow), var(--glow-primary);
+    }
+    .demo-menu.is-open .demo-dropdown { display: flex; }
+    .demo-link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .demo-link:hover, .demo-link:focus-visible {
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      border-color: var(--primary);
+      color: var(--secondary);
+    }
+    @media (max-width: 640px) {
+      .demo-dropdown { position: static; margin-top: var(--space-xs); min-width: 0; }
+    }
+
     .nav-admin-badge {
       display: inline-block;
       width: 7px;
@@ -1047,6 +1099,20 @@
           <i data-lucide="shield-check" width="16" height="16"></i> Admin Portal
           <span class="nav-admin-badge" id="nav-admin-dot" title="Admin lock status"></span>
         </button>
+        <div class="demo-menu" id="demo-menu">
+          <button type="button" class="nav-btn" id="demo-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleDemoMenu(event)">
+            <i data-lucide="play-circle" width="16" height="16"></i> Demo
+            <i data-lucide="chevron-down" class="demo-caret" width="14" height="14"></i>
+          </button>
+          <div class="demo-dropdown" role="menu" aria-label="Demo links">
+            <a class="demo-link" role="menuitem" href="https://westmere-pdf-tool-extractor-ma65.vercel.app/" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="file-text" width="16" height="16"></i> PDF Extractor
+            </a>
+            <a class="demo-link" role="menuitem" href="https://westmere-maritime-offline-data-mana.vercel.app/login" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="database" width="16" height="16"></i> Offline Data / Online Data
+            </a>
+          </div>
+        </div>
       </nav>
     </div>
   </header>
@@ -1958,6 +2024,25 @@
       }
       persistState();
     }
+
+    function setDemoMenu(open) {
+      const menu = document.getElementById(`demo-menu`);
+      const btn = document.getElementById(`demo-btn`);
+      if (!menu || !btn) return;
+      menu.classList.toggle(`is-open`, open);
+      btn.setAttribute(`aria-expanded`, open ? `true` : `false`);
+    }
+    function toggleDemoMenu(e) {
+      e.stopPropagation();
+      setDemoMenu(!document.getElementById(`demo-menu`).classList.contains(`is-open`));
+    }
+    document.addEventListener(`click`, function (e) {
+      const menu = document.getElementById(`demo-menu`);
+      if (menu && !menu.contains(e.target)) setDemoMenu(false);
+    });
+    document.addEventListener(`keydown`, function (e) {
+      if (e.key === `Escape`) setDemoMenu(false);
+    });
 
     function toggleMobileNav() {
       const mainNav = document.getElementById(`main-nav`);
